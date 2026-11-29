@@ -148,7 +148,7 @@ async function Inspiration() {
                 className="object-cover"
                 style={{
                   objectPosition: tile.focus ?? "50% 50%",
-                  ...(tile.zoom ? { transform: `scale(${tile.zoom})`, transformOrigin: tile.focus } : {}),
+                  ...(tile.zoom ? { transform: `scale(${tile.zoom})`, transformOrigin: tile.zoomFrom ?? tile.focus } : {}),
                 }}
               />
               <span
