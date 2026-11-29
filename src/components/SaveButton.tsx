@@ -13,7 +13,7 @@ export function SaveButton({
 }: {
   productId: string;
   saved: boolean;
-  /** "♡ Save" instead of "♡ Save to wishlist", for narrow product cards. */
+  /** "♡ Wishlist" instead of "♡ Save to wishlist", for narrow product cards. */
   short?: boolean;
   className?: string;
 }) {
@@ -42,8 +42,17 @@ export function SaveButton({
   return (
     <>
       <button type="button" aria-pressed={saved} disabled={pending} onClick={onClick} className={className}>
-        {saved ? "♥ Saved" : "♡ Save"}
-        <span className={short ? "sr-only" : undefined}> to wishlist</span>
+        {short ? (
+          // On narrow cards: "♡ Wishlist", filled and teal once it's in your wishlist.
+          <>
+            {saved ? "♥ Wishlist" : "♡ Wishlist"}
+            <span className="sr-only">{saved ? " (saved)" : ""}</span>
+          </>
+        ) : saved ? (
+          "♥ Saved to wishlist"
+        ) : (
+          "♡ Save to wishlist"
+        )}
       </button>
       {error && (
         <span role="alert" className="basis-full text-sm text-bad">
