@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CategoryTile, categoryWash } from "@/components/CategoryIcon";
+import { CategoryTile, categoryWash, washAt } from "@/components/CategoryIcon";
 import { isOwnPhoto } from "@/lib/photos";
 import Link from "next/link";
 import { formatRand, isStale, lowestOffer, priceNote } from "@/lib/format";
@@ -12,9 +12,11 @@ type Props = {
   badge?: string;
   /** Whether it's in the visitor's wishlist. */
   saved: boolean;
+  /** Position in its row or grid, so colours follow the site-wide order. */
+  index?: number;
 };
 
-export function ProductCard({ product, badge, saved }: Props) {
+export function ProductCard({ product, badge, saved, index }: Props) {
   const best = lowestOffer(product.offers);
   const shops = product.offers.length;
   const highest = Math.max(...product.offers.map((o) => o.priceZar));
@@ -29,7 +31,7 @@ export function ProductCard({ product, badge, saved }: Props) {
           {badge}
         </span>
       )}
-      <div className="relative aspect-[4/3]" style={{ background: categoryWash(product.category) }}>
+      <div className="relative aspect-[4/3]" style={{ background: index === undefined ? categoryWash(product.category) : washAt(index) }}>
         {product.image ? (
           <Image
             src={product.image}

@@ -258,8 +258,8 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
 
           {results.length ? (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
-              {results.map((p) => (
-                <ProductCard key={p.id} product={p} saved={savedIds?.has(p.id) ?? false} />
+              {results.map((p, i) => (
+                <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
               ))}
             </div>
           ) : (
@@ -277,8 +277,8 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
                 <>
                   <h2 className="mb-3 font-display text-2xl font-semibold">Popular in Discover</h2>
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
-                    {popular.map((p) => (
-                      <ProductCard key={p.id} product={p} saved={savedIds?.has(p.id) ?? false} />
+                    {popular.map((p, i) => (
+                      <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
                     ))}
                   </div>
                 </>

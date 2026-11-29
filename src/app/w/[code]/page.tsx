@@ -58,8 +58,8 @@ async function SharedList({ params }: Pick<PageProps<"/w/[code]">, "params">) {
 
       {items.length ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
-          {items.map((p) => (
-            <ProductCard key={p.id} product={p} saved={savedIds?.has(p.id) ?? false} />
+          {items.map((p, i) => (
+            <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
           ))}
         </div>
       ) : (

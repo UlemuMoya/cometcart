@@ -37,8 +37,8 @@ const ghostClass = "rounded-[3px] border border-line px-[18px] py-3 font-semibol
 function ItemGrid({ items }: { items: Product[] }) {
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
-      {items.map((p) => (
-        <ProductCard key={p.id} product={p} saved />
+      {items.map((p, i) => (
+        <ProductCard key={p.id} index={i} product={p} saved />
       ))}
     </div>
   );

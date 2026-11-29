@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CategoryFlipTiles } from "@/components/CategoryFlipTiles";
-import { CategoryTile, categoryWash } from "@/components/CategoryIcon";
+import { CategoryTile, washAt } from "@/components/CategoryIcon";
 import { formatRand, shopLabel } from "@/lib/format";
 import { isOwnPhoto } from "@/lib/photos";
 import Link from "next/link";
@@ -90,13 +90,13 @@ async function Savings() {
       <h2 className="sec-title">Biggest savings today</h2>
       <p className="-mt-2 mb-3 text-sm text-mute">Where comparing shops saves you the most.</p>
       <ul className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
-        {deals.map(({ p, best, save }) => (
+        {deals.map(({ p, best, save }, i) => (
           <li key={p.id} className="w-[180px] flex-none">
             <Link
               href={p.href ?? "/discover"}
               className="lift flex h-full flex-col overflow-hidden rounded-[10px] border border-line bg-card"
             >
-              <span className="relative block h-[104px]" style={{ background: categoryWash(p.category) }}>
+              <span className="relative block h-[104px]" style={{ background: washAt(i) }}>
                 {p.image ? (
                   <Image src={p.image} unoptimized={!isOwnPhoto(p.image)} alt="" fill sizes="180px" className="object-cover" />
                 ) : (
@@ -187,9 +187,9 @@ async function Finds() {
   const fresh = catalogue.filter((p) => !trending.includes(p)).slice(0, 8 - trending.length);
   if (!trending.length && !fresh.length) return null;
   const saved = new Set(wishlist?.productIds ?? []);
-  const card = (p: (typeof catalogue)[number], badge?: string) => (
+  const card = (p: (typeof catalogue)[number], i: number, badge?: string) => (
     <div key={p.id} className="w-[230px] flex-none">
-      <ProductCard product={p} badge={badge} saved={wishlist === undefined ? false : saved.has(p.id)} />
+      <ProductCard index={i} product={p} badge={badge} saved={wishlist === undefined ? false : saved.has(p.id)} />
     </div>
   );
 
@@ -197,8 +197,8 @@ async function Finds() {
     <>
       <h2 className="sec-title">{trending.length ? "Trending and new" : "New in Discover"}</h2>
       <div className="flex gap-3.5 overflow-x-auto pb-2 [scrollbar-width:thin]">
-        {trending.map((p) => card(p, "Trending"))}
-        {fresh.map((p) => card(p, trending.length ? "New" : undefined))}
+        {trending.map((p, i) => card(p, i, "Trending"))}
+        {fresh.map((p, i) => card(p, trending.length + i, trending.length ? "New" : undefined))}
       </div>
       <p className="mt-1.5 text-[13px] text-mute">
         {trending.length

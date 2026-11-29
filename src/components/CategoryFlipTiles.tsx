@@ -2,16 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { COLOUR_CYCLE as COLOURS } from "@/components/CategoryIcon";
 import { CATEGORIES } from "@/lib/categories";
 
-// The tiles take turns, always in this order, so no two neighbours share a colour:
-// green, violet, teal, pink, then green again.
-const COLOURS = [
-  ["#0b5f4a", "#16a679"],
-  ["#2f2480", "#7c4de0"],
-  ["#0a4f63", "#1aa7bd"],
-  ["#6b2470", "#c04fc2"],
-];
 
 const discover = (cat: string, max?: number) =>
   `/discover?cat=${encodeURIComponent(cat)}${max ? `&max=${max}` : ""}`;

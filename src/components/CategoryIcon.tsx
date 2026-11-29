@@ -89,6 +89,24 @@ const GROUP: Record<Category, keyof typeof WASH> = {
   Headphones: "tech", Speakers: "tech", Laptops: "tech", TVs: "tech",
 };
 
+/**
+ * The site's colour order for rows of tiles and cards: green, violet, teal, pink, then again.
+ * Used by Shop by budget, Discover, the home page and wishlists, so every row reads the same way
+ * and no two neighbours share a colour.
+ */
+export const COLOUR_CYCLE: [string, string][] = [
+  ["#0b5f4a", "#16a679"],
+  ["#2f2480", "#7c4de0"],
+  ["#0a4f63", "#1aa7bd"],
+  ["#6b2470", "#c04fc2"],
+];
+
+/** The gradient for the card at position `i` in a row or grid. */
+export function washAt(i: number): string {
+  const [from, to] = COLOUR_CYCLE[((i % COLOUR_CYCLE.length) + COLOUR_CYCLE.length) % COLOUR_CYCLE.length];
+  return `linear-gradient(135deg,${from},${to})`;
+}
+
 /** One colour per group (Fashion, Home, Beauty, Tech), all from the theme palette, so photo-less cards don't all look the same. */
 export function categoryWash(category: Category): string {
   return WASH[GROUP[category] ?? "tech"];
