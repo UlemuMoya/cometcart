@@ -10,6 +10,7 @@ import {
   Handbag,
   Headphones,
   Lamp,
+  Speaker,
   Laptop,
   type LucideProps,
   Microwave,
@@ -56,6 +57,7 @@ const ICONS: Record<Category, ComponentType<LucideProps>> = {
   Skincare: Droplets,
   Fragrance: SprayCan,
   Headphones,
+  Speakers: Speaker,
   Laptops: Laptop,
   TVs: Tv,
   Watches: Watch,
@@ -84,7 +86,7 @@ const GROUP: Record<Category, keyof typeof WASH> = {
   Tops: "fashion", Pants: "fashion", Shoes: "fashion", Bags: "fashion", Watches: "tech",
   Furniture: "home", Bedding: "home", Lighting: "home", Kitchen: "home", Appliances: "home",
   Makeup: "beauty", Skincare: "beauty", Fragrance: "beauty",
-  Headphones: "tech", Laptops: "tech", TVs: "tech",
+  Headphones: "tech", Speakers: "tech", Laptops: "tech", TVs: "tech",
 };
 
 /** One colour per group (Fashion, Home, Beauty, Tech), all from the theme palette, so photo-less cards don't all look the same. */

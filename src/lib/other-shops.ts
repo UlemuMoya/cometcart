@@ -36,6 +36,7 @@ const BY_CATEGORY: Record<Category, Shop[]> = {
   Skincare: BEAUTY,
   Fragrance: BEAUTY,
   Headphones: TECH,
+  Speakers: TECH,
   Laptops: TECH,
   TVs: TECH,
   Watches: TECH,
