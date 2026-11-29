@@ -39,3 +39,12 @@ All photos below are from **Pexels**. They were downloaded on 3 Nov 2026 at 1200
 | robot-vacuum.jpg | White robot vacuum | Andrey Matveev | https://www.pexels.com/photo/modern-white-robot-vacuum-cleaner-on-wood-floor-35147280/ | |
 
 Previous photos (owner-supplied, source unknown) were replaced on 3 Nov 2026 and are only in git history.
+
+## Served from Pexels' image server
+
+Added 29 Nov 2026. Same Pexels License as above. These are not saved here; the site shows them from `images.pexels.com`.
+
+| Tile | Shows | Photographer | Pexels page |
+|---|---|---|---|
+| Headphones | White wireless headphones on white | Sound On | https://www.pexels.com/photo/white-wireless-headphones-3394650/ |
+| TVs | TV on a wood-panelled wall, white couch, bright living room | Wilcle Nunes | https://www.pexels.com/photo/a-modern-living-room-with-a-white-couch-and-a-tv-27164969/ |

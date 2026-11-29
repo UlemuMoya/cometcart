@@ -9,9 +9,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: supabaseHost
-      ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
-      : [],
+    remotePatterns: [
+      // Inspiration photos served from Pexels' image server (licences: public/images/LICENCES.md).
+      { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" },
+      ...(supabaseHost
+        ? [{ protocol: "https" as const, hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
+        : []),
+    ],
   },
   // The service worker (price-drop notifications) must never be cached, so updates reach phones.
   async headers() {
