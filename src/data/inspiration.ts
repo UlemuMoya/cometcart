@@ -13,7 +13,7 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
     category: "Bags",
     image: "https://images.pexels.com/photos/27046143/pexels-photo-27046143.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "Black and tan leather handbags on a white background",
-    focus: "50% 45%",
+    focus: "50% 80%",
   },
   { category: "Furniture", image: "/images/armchair.jpg", alt: "Wooden armchair with grey cushions" },
   { category: "Bedding", image: "/images/bedding.jpg", alt: "White bed linen" },
