@@ -33,6 +33,13 @@ export default function Home(props: PageProps<"/">) {
       </section>
 
       <SearchBar />
+      <p className="-mt-1 mb-2 text-sm text-mute">
+        Can’t find something?{" "}
+        <Link href="/request" className="font-semibold text-acc underline">
+          Request an item
+        </Link>{" "}
+        and we’ll compare it at 3 shops for you.
+      </p>
 
       <Suspense
         fallback={
@@ -59,6 +66,24 @@ export default function Home(props: PageProps<"/">) {
       >
         <Finds />
       </Suspense>
+
+      {/* Item requests, easy to find: shoppers tell us what's missing and the daily update adds it. */}
+      <section
+        aria-labelledby="request-title"
+        className="mt-10 grid gap-3 rounded-[6px] border border-edge bg-card p-5 sm:grid-cols-[1fr_auto] sm:items-center"
+      >
+        <div>
+          <h2 id="request-title" className="font-display text-[28px] font-semibold leading-tight">
+            Looking for something we don’t have yet?
+          </h2>
+          <p className="mt-1 text-soft">
+            Tell us what you want. We’ll find it at 3 shops, add it to Discover, usually within a day, and you can follow your request.
+          </p>
+        </div>
+        <Link href="/request" className="btn-grad w-fit rounded-[3px] px-[18px] py-3 font-semibold text-white">
+          🙋 Request an item
+        </Link>
+      </section>
 
       <h2 className="sec-title">Shop by budget</h2>
       <p className="mb-3 text-[15px] text-mute">Tap a category to pick a price range.</p>

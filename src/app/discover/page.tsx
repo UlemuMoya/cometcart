@@ -248,8 +248,14 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
             </summary>
             <div className="mt-3">{priceFilter}</div>
           </details>
-          <p aria-live="polite" className="mb-3 text-sm text-mute">
-            {status}
+          <p className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-mute">
+            <span aria-live="polite">{status}</span>
+            <Link
+              href={`/request${f.q ? `?what=${encodeURIComponent(f.q)}` : ""}`}
+              className="font-semibold text-acc underline"
+            >
+              🙋 Can’t find it? Request an item
+            </Link>
           </p>
           <p className="mb-[18px] text-sm text-mute">
             Try
