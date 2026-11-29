@@ -14,10 +14,12 @@ export async function AccountLink() {
   );
 }
 
+// Shown for a moment while we check who's signed in. "Account" rather than "Sign in", so
+// signed-in people never see a confusing "Sign in"; /account sends visitors to sign in anyway.
 export function AccountLinkFallback() {
   return (
-    <Link href="/sign-in" className={linkClass}>
-      Sign in
+    <Link href="/account" className={linkClass}>
+      Account
     </Link>
   );
 }
