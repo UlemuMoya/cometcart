@@ -26,7 +26,7 @@ const OCCASION_OPTIONS = [
 function Status({ state }: { state: FormState }) {
   if (!state.error && !state.message) return null;
   return (
-    <p role={state.error ? "alert" : "status"} className={`text-sm ${state.error ? "text-[#fda4af]" : "text-warm"}`}>
+    <p role={state.error ? "alert" : "status"} className={`text-sm ${state.error ? "text-bad" : "text-warm"}`}>
       {state.error ?? state.message}
     </p>
   );
@@ -237,7 +237,7 @@ export function GuestGiftButton({ code, productId, taken }: { code: string; prod
       </label>
       <p className="text-xs text-mute">Marks the gift as taken so nobody doubles up. Only the registry owner may see your name.</p>
       {error && (
-        <p role="alert" className="text-xs text-[#fda4af]">
+        <p role="alert" className="text-xs text-bad">
           {error}
         </p>
       )}

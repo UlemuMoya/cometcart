@@ -157,13 +157,13 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
         </p>
 
         {/* The answer first: where it's cheapest and how much shopping around saves. */}
-        <div className="mt-4 max-w-[560px] rounded-[10px] border border-[#2a4a9a] bg-[linear-gradient(120deg,rgba(11,127,104,.35),rgba(74,63,208,.35))] p-4">
+        <div className="mt-4 max-w-[560px] rounded-[10px] border border-edge bg-[linear-gradient(120deg,rgba(11,127,104,.35),rgba(74,63,208,.35))] p-4">
           <div className="text-[13px] font-semibold tracking-[.02em] text-[#c9f5ec]">
             {similar ? "CHEAPEST" : several && priceDiffers ? "BEST PRICE" : "PRICE"}
           </div>
           <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
             <span className="text-[34px] font-bold leading-tight">{formatRand(cheapest)}</span>
-            <span className="text-[#dcd6ff]">at {shopLabel(offers[0].shop).name}</span>
+            <span className="text-soft">at {shopLabel(offers[0].shop).name}</span>
           </div>
           {priceDiffers && !similar && (
             <div className="mt-1 text-sm font-semibold text-warm">
@@ -195,10 +195,10 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
                   <div className="flex items-center gap-1.5 text-xs text-mute">
                     <span
                       aria-hidden="true"
-                      className={`inline-block h-2 w-2 rounded-full ${stale ? "bg-[#fbbf24]" : "bg-[#34d399]"}`}
+                      className={`inline-block h-2 w-2 rounded-full ${stale ? "bg-warn" : "bg-warm"}`}
                     />
                     checked {o.checkedOn}
-                    {stale && <span className="text-[#fcd34d]"> · may have changed</span>}
+                    {stale && <span className="text-warn"> · may have changed</span>}
                   </div>
                 </div>
                 <div className="text-right">

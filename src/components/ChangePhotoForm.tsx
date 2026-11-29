@@ -41,7 +41,7 @@ export function ChangePhotoForm({ productId }: { productId: string }) {
           I took this photo, or I have the right to use it.
         </label>
         {state.error && (
-          <p role="alert" className="text-[#fda4af]">
+          <p role="alert" className="text-bad">
             {state.error}
           </p>
         )}

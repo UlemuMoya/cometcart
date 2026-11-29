@@ -21,7 +21,7 @@ export function RenameForm({ wishlistId, name }: { wishlistId: string; name: str
         </button>
       </div>
       {(state.error || state.message) && (
-        <p role="status" className={`text-sm ${state.error ? "text-[#fda4af]" : "text-warm"}`}>
+        <p role="status" className={`text-sm ${state.error ? "text-bad" : "text-warm"}`}>
           {state.error ?? state.message}
         </p>
       )}
@@ -59,7 +59,7 @@ export function DeleteWishlistButton({ wishlistId }: { wishlistId: string }) {
       }}
     >
       <input type="hidden" name="wishlistId" value={wishlistId} />
-      <button type="submit" className="rounded-[3px] border border-[#7f1d3a] px-[18px] py-3 font-semibold text-[#fda4af] hover:border-[#fda4af]">
+      <button type="submit" className="rounded-[3px] border border-bad-line px-[18px] py-3 font-semibold text-bad hover:border-bad">
         Delete wishlist
       </button>
     </form>

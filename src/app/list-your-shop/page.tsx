@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/list-your-shop" },
 };
 
-const p = "mb-3 max-w-[640px] text-[#dcd6ff]";
+const p = "mb-3 max-w-[640px] text-soft";
 
 export default function ListYourShopPage() {
   return (
@@ -19,7 +19,7 @@ export default function ListYourShopPage() {
       />
 
       <h2 className="sec-title !mt-2 !text-2xl">How it works</h2>
-      <ol className="mb-6 max-w-[640px] list-decimal pl-5 text-[#dcd6ff] [&>li]:mb-2">
+      <ol className="mb-6 max-w-[640px] list-decimal pl-5 text-soft [&>li]:mb-2">
         <li>Apply below. We’ll reply by email.</li>
         <li>
           Send us your product list as a simple spreadsheet (CSV) with each product’s name, category, price, link and

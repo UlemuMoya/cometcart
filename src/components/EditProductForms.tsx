@@ -11,7 +11,7 @@ const ghostClass = "rounded-[3px] border border-line px-[18px] py-2.5 font-semib
 function Status({ state }: { state: AddProductState }) {
   if (!state.error && !state.message) return null;
   return (
-    <p role="status" className={`text-sm ${state.error ? "text-[#fda4af]" : "text-warm"}`}>
+    <p role="status" className={`text-sm ${state.error ? "text-bad" : "text-warm"}`}>
       {state.error ?? state.message}
     </p>
   );
@@ -45,7 +45,7 @@ export function DetailsForm({
         </select>
       </label>
       <label className="flex items-start gap-2.5 text-sm">
-        <input type="checkbox" name="similarItems" defaultChecked={similarItems} className="mt-1 h-4 w-4 accent-[#5eead4]" />
+        <input type="checkbox" name="similarItems" defaultChecked={similarItems} className="mt-1 h-4 w-4 accent-warm" />
         <span>
           Similar items
           <span className="block text-mute">

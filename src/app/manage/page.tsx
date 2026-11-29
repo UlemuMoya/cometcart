@@ -100,7 +100,7 @@ async function Manage() {
             {p.image ? (
               <Image src={p.image} unoptimized={!isOwnPhoto(p.image)} alt="" width={64} height={64} className="h-16 w-16 flex-none rounded-[3px] object-cover" />
             ) : (
-              <span className="grid h-16 w-16 flex-none place-items-center rounded-[3px] bg-[linear-gradient(135deg,#0b5f4a,#2f2480_60%,#6b2470)]">
+              <span className="grid h-16 w-16 flex-none place-items-center rounded-[3px] ph-grad">
                 <CategoryTile category={p.category} size="small" />
               </span>
             )}

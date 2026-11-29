@@ -9,6 +9,11 @@
   --color-line: #1c2f72;
   --color-acc: #7dd3fc;
   --color-warm: #5eead4;
+  --color-soft: #dcd6ff; /* gentle lilac for longer body text */
+  --color-warn: #fcd34d; /* "may have changed" */
+  --color-bad: #fda4af; /* errors and delete buttons */
+  --color-bad-line: #7f1d3a;
+  --color-edge: rgba(140, 170, 255, 0.14); /* soft card border */
 
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-cormorant), Georgia, serif;
@@ -42,6 +47,11 @@ body {
   .btn-grad {
     background: linear-gradient(120deg, #0b7f68, #4a3fd0 60%, #8a2fc0);
     color: #fff;
+  }
+
+  /* Stand-in when a product has no photo: the aurora (green, indigo, violet). */
+  .ph-grad {
+    background: linear-gradient(135deg, #0b5f4a, #2f2480 60%, #6b2470);
   }
 
   /* Section headings with the aurora underline. */

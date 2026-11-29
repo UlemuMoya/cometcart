@@ -86,7 +86,7 @@ function RegistryView({ code, registry }: { code: string; registry: NonNullable<
       <h1 className="mb-1 font-display text-[clamp(30px,5vw,44px)] font-medium leading-[1.1]">{registry.name}</h1>
       {registry.eventDate && <p className="text-[17px]">{formatEventDate(registry.eventDate)}</p>}
       {registry.message && (
-        <p className="mt-3 max-w-[640px] whitespace-pre-line rounded-[4px] border border-line bg-card px-4 py-3 text-[#dcd6ff]">
+        <p className="mt-3 max-w-[640px] whitespace-pre-line rounded-[4px] border border-line bg-card px-4 py-3 text-soft">
           {registry.message}
         </p>
       )}
@@ -129,9 +129,9 @@ function GiftCard({ code, gift }: { code: string; gift: RegistryGift }) {
   const shopHref = gift.listed && best.id ? `/go/${best.id}` : best.url;
   return (
     <article
-      className={`flex h-full flex-col overflow-hidden rounded-[4px] border border-[rgba(140,170,255,.14)] bg-card ${gift.taken ? "opacity-70" : ""}`}
+      className={`flex h-full flex-col overflow-hidden rounded-[4px] border border-edge bg-card ${gift.taken ? "opacity-70" : ""}`}
     >
-      <div className="relative aspect-[4/3] bg-[linear-gradient(135deg,#0b5f4a,#2f2480_60%,#6b2470)]">
+      <div className="relative aspect-[4/3] ph-grad">
         {gift.image ? (
           <Image
             src={gift.image}

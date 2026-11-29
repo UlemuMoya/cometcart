@@ -39,7 +39,7 @@ export function CategoryFlipTiles() {
         return (
           <li key={c} className="relative h-44 w-[148px] flex-none md:h-40 md:w-auto">
             {flipped === c ? (
-              <div className="flip-in absolute inset-0 flex flex-col gap-1 rounded-[4px] border border-[#2a3f8f] bg-card p-2">
+              <div className="flip-in absolute inset-0 flex flex-col gap-1 rounded-[4px] border border-line bg-card p-2">
                 <button
                   ref={back}
                   type="button"
@@ -47,7 +47,7 @@ export function CategoryFlipTiles() {
                   aria-label={`Back to the ${c} tile`}
                   className="flex h-10 items-center gap-1.5 px-1 text-left font-display text-[21px] font-semibold"
                 >
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5eead4" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-warm)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 18l-6-6 6-6" />
                   </svg>
                   {c}

@@ -117,7 +117,7 @@ export function PriceAlertsSwitch() {
         </p>
       )}
       {problem && (
-        <p role="status" className="text-sm text-[#fda4af]">
+        <p role="status" className="text-sm text-bad">
           {problem}
         </p>
       )}

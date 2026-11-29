@@ -31,7 +31,7 @@ async function LinkFailed({ searchParams }: Pick<PageProps<"/forgot-password">, 
   const { link } = await searchParams;
   if (link !== "failed") return null;
   return (
-    <p role="alert" className="mb-4 max-w-[460px] text-[#fda4af]">
+    <p role="alert" className="mb-4 max-w-[460px] text-bad">
       That reset link didn’t work. It may have expired, already been used, or been opened on a
       different device. Please ask for a new one.
     </p>

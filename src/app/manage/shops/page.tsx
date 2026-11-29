@@ -76,7 +76,7 @@ async function ManageShops() {
             <li key={s.id} className="rounded-[4px] border border-line bg-card p-3 text-sm">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <strong className="text-base">{s.name}</strong>
-                <span className={s.status === "approved" ? "text-warm" : s.status === "rejected" ? "text-[#fda4af]" : "text-acc"}>
+                <span className={s.status === "approved" ? "text-warm" : s.status === "rejected" ? "text-bad" : "text-acc"}>
                   {s.status === "pending" ? "Waiting for you" : s.status === "approved" ? "Approved" : "Turned down"}
                 </span>
               </div>
@@ -90,7 +90,7 @@ async function ManageShops() {
                 </a>
                 {s.phone && ` · ${s.phone}`} · applied {new Date(s.created_at).toLocaleDateString("en-GB")}
               </div>
-              {s.message && <p className="mt-1 whitespace-pre-line text-[#dcd6ff]">{s.message}</p>}
+              {s.message && <p className="mt-1 whitespace-pre-line text-soft">{s.message}</p>}
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {s.status !== "approved" && (
                   <form action={setShopStatus}>

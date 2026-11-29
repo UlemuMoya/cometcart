@@ -17,7 +17,7 @@ function Thumb({ src, alt }: { src: string | null; alt: string }) {
     // eslint-disable-next-line @next/next/no-img-element -- tiny thumbnail in a list
     <img src={src} alt={alt} className="h-12 w-12 flex-none rounded-[3px] object-cover" />
   ) : (
-    <span className="h-12 w-12 flex-none rounded-[3px] bg-[linear-gradient(135deg,#0b5f4a,#2f2480_60%,#6b2470)]" />
+    <span className="h-12 w-12 flex-none rounded-[3px] ph-grad" />
   );
 }
 
@@ -146,7 +146,7 @@ export function AddProductForm({ forProduct, owner = false }: { forProduct?: Pro
         <p
           id="link-note"
           role={linkNote.problem ? "alert" : "status"}
-          className={`text-sm ${linkNote.problem ? "text-[#fda4af]" : "text-warm"}`}
+          className={`text-sm ${linkNote.problem ? "text-bad" : "text-warm"}`}
         >
           {linkNote.text}
         </p>
@@ -310,7 +310,7 @@ export function AddProductForm({ forProduct, owner = false }: { forProduct?: Pro
         )}
 
         {state.error && (
-          <p role="alert" className="text-[#fda4af]">
+          <p role="alert" className="text-bad">
             {state.error}{" "}
             {state.existingHref && (
               <Link href={state.existingHref} className="text-acc underline">

@@ -13,8 +13,8 @@ const CONTACT_EMAIL = "cometcartonline@gmail.com";
 const UPDATED = "4 November 2026";
 
 const h2 = "sec-title !text-2xl";
-const p = "mb-3 max-w-[720px] text-[#dcd6ff]";
-const ul = "mb-3 max-w-[720px] list-disc pl-5 text-[#dcd6ff] [&>li]:mb-1.5";
+const p = "mb-3 max-w-[720px] text-soft";
+const ul = "mb-3 max-w-[720px] list-disc pl-5 text-soft [&>li]:mb-1.5";
 
 export default function PrivacyPage() {
   return (

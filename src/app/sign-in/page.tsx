@@ -37,7 +37,7 @@ async function SignIn({ searchParams }: Pick<PageProps<"/sign-in">, "searchParam
   return (
     <>
       {confirm === "failed" && (
-        <p role="alert" className="mb-4 max-w-[460px] text-[#fda4af]">
+        <p role="alert" className="mb-4 max-w-[460px] text-bad">
           That confirmation link didn’t work. It may have expired or already been used. Try signing
           in, or sign up again for a fresh link.
         </p>

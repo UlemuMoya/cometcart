@@ -23,9 +23,9 @@ export function ProductCard({ product, badge, saved }: Props) {
   badge ??= ownFind ? "Only you can see this" : undefined;
 
   return (
-    <article className="lift relative flex h-full flex-col overflow-hidden rounded-[4px] border border-[rgba(140,170,255,.14)] bg-card">
+    <article className="lift relative flex h-full flex-col overflow-hidden rounded-[4px] border border-edge bg-card">
       {badge && (
-        <span className="absolute left-2 top-2 z-10 rounded-[3px] bg-[linear-gradient(120deg,#0b7f68,#4a3fd0)] px-2 py-[3px] text-xs text-white">
+        <span className="absolute left-2 top-2 z-10 rounded-[3px] btn-grad px-2 py-[3px] text-xs text-white">
           {badge}
         </span>
       )}
@@ -57,7 +57,7 @@ export function ProductCard({ product, badge, saved }: Props) {
           {priceNote(product.offers, product.similarItems)}
           {" · checked "}
           {best.checkedOn}
-          {isStale(best.checkedAt) && <span className="text-[#fcd34d]"> · may have changed</span>}
+          {isStale(best.checkedAt) && <span className="text-warn"> · may have changed</span>}
         </span>
         <div className="mt-auto flex flex-wrap gap-2 pt-2">
           <Link

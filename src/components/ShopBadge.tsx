@@ -1,6 +1,7 @@
 // A coloured square with the shop's first letter. Not the shop's real logo: that needs the shop's permission.
 
-const COLOURS = ["#0b6fd6", "#0f8a4a", "#7c3aed", "#b45309", "#be185d", "#0e7490", "#4338ca", "#475569"];
+// Blues, teals, violets and pinks only, to stay within the night-sky theme.
+const COLOURS = ["#0b6fd6", "#0d8f75", "#7c3aed", "#a21caf", "#be185d", "#0e7490", "#4338ca", "#2563eb"];
 
 function colourFor(name: string): string {
   let h = 0;

@@ -26,7 +26,7 @@ export default function Home(props: PageProps<"/">) {
         <h1 className="mb-2 mt-1.5 font-display text-[clamp(38px,7vw,64px)] font-medium leading-none">
           Find anything. Compare every price. Save what you love.
         </h1>
-        <p className="text-[#dcd6ff]">
+        <p className="text-soft">
           Search any product in your own words, compare prices from different shops side by side,
           and keep a wishlist you can share.
         </p>
@@ -219,7 +219,7 @@ function Thumbs({ products }: { products: Product[] }) {
         p.image ? (
           <Image key={p.id} src={p.image} unoptimized={!isOwnPhoto(p.image)} alt="" width={40} height={40} className="h-10 w-10 rounded-[3px] object-cover" />
         ) : (
-          <span key={p.id} className="grid h-10 w-10 place-items-center rounded-[3px] bg-[linear-gradient(135deg,#0b5f4a,#2f2480_60%,#6b2470)]">
+          <span key={p.id} className="grid h-10 w-10 place-items-center rounded-[3px] ph-grad">
             <CategoryTile category={p.category} size="small" />
           </span>
         ),

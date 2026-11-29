@@ -19,7 +19,7 @@ const labelClass = "grid gap-1 text-sm text-mute";
 function Status({ state }: { state: FormState }) {
   if (state.error)
     return (
-      <p role="alert" className="text-[#fda4af]">
+      <p role="alert" className="text-bad">
         {state.error}
       </p>
     );
@@ -193,7 +193,7 @@ export function DeleteAccountForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-[3px] border border-[#7f1d3a] px-[18px] py-3 font-semibold text-[#fda4af] hover:border-[#fda4af] disabled:opacity-60"
+        className="rounded-[3px] border border-bad-line px-[18px] py-3 font-semibold text-bad hover:border-bad disabled:opacity-60"
       >
         {pending ? "Deleting…" : "Delete my account"}
       </button>

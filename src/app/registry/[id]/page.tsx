@@ -143,7 +143,7 @@ async function Registry({ params }: Pick<PageProps<"/registry/[id]">, "params">)
         <input type="hidden" name="registryId" value={registry.id} />
         <ConfirmButton
           message="Delete this registry? Its link stops working and guests’ reservations are deleted."
-          className="rounded-[3px] border border-[#7f1d3a] px-[18px] py-3 font-semibold text-[#fda4af] hover:border-[#fda4af]"
+          className="rounded-[3px] border border-bad-line px-[18px] py-3 font-semibold text-bad hover:border-bad"
         >
           Delete registry
         </ConfirmButton>

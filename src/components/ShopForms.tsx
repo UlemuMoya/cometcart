@@ -12,7 +12,7 @@ const buttonClass = "btn-grad w-fit rounded-[3px] px-[18px] py-3 font-semibold d
 function Status({ state }: { state: FormState }) {
   if (!state.error && !state.message) return null;
   return (
-    <p role={state.error ? "alert" : "status"} className={state.error ? "text-[#fda4af]" : "text-warm"}>
+    <p role={state.error ? "alert" : "status"} className={state.error ? "text-bad" : "text-warm"}>
       {state.error ?? state.message}
     </p>
   );

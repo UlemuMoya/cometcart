@@ -46,7 +46,7 @@ export function SaveButton({
         <span className={short ? "sr-only" : undefined}> to wishlist</span>
       </button>
       {error && (
-        <span role="alert" className="basis-full text-sm text-[#fda4af]">
+        <span role="alert" className="basis-full text-sm text-bad">
           {error}
         </span>
       )}
