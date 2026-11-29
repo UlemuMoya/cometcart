@@ -5,7 +5,8 @@
 
 import type { Category } from "@/lib/types";
 
-export const INSPIRATION: { category: Category; image: string; alt: string; focus?: string }[] = [
+// `zoom` (optional) enlarges the photo inside its tile, centred on `focus`, for photos where the subject is small.
+export const INSPIRATION: { category: Category; image: string; alt: string; focus?: string; zoom?: number }[] = [
   { category: "Tops", image: "/images/top.jpg", alt: "Plain white crew-neck T-shirt" },
   {
     category: "Pants",
@@ -18,7 +19,8 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
     category: "Bags",
     image: "https://images.pexels.com/photos/8335273/pexels-photo-8335273.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "Grey, blush, tan, cream and black handbags in a row on white",
-    focus: "50% 70%",
+    focus: "65% 72%",
+    zoom: 1.9,
   },
   { category: "Furniture", image: "/images/armchair.jpg", alt: "Wooden armchair with grey cushions" },
   { category: "Bedding", image: "/images/bedding.jpg", alt: "White bed linen" },

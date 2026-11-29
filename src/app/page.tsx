@@ -146,7 +146,10 @@ async function Inspiration() {
                 fill
                 sizes="(max-width: 560px) 50vw, 240px"
                 className="object-cover"
-                style={{ objectPosition: tile.focus ?? "50% 50%" }}
+                style={{
+                  objectPosition: tile.focus ?? "50% 50%",
+                  ...(tile.zoom ? { transform: `scale(${tile.zoom})`, transformOrigin: tile.focus } : {}),
+                }}
               />
               <span
                 aria-hidden="true"
