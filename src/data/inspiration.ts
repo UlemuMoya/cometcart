@@ -9,7 +9,12 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
   { category: "Tops", image: "/images/top.jpg", alt: "Plain white crew-neck T-shirt" },
   { category: "Pants", image: "/images/jeans.jpg", alt: "Folded blue jeans" },
   { category: "Shoes", image: "/images/sneakers.jpg", alt: "Cream leather sneakers", focus: "50% 10%" },
-  { category: "Bags", image: "/images/handbag.jpg", alt: "Blue and tan tote bags", focus: "50% 75%" },
+  {
+    category: "Bags",
+    image: "https://images.pexels.com/photos/27046143/pexels-photo-27046143.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Black and tan leather handbags on a white background",
+    focus: "50% 45%",
+  },
   { category: "Furniture", image: "/images/armchair.jpg", alt: "Wooden armchair with grey cushions" },
   { category: "Bedding", image: "/images/bedding.jpg", alt: "White bed linen" },
   { category: "Lighting", image: "/images/lamp.jpg", alt: "White table lamp, switched on", focus: "50% 35%" },
