@@ -1,10 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useRef, useState, useTransition } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { CATEGORIES } from "@/lib/categories";
+import { formatRand } from "@/lib/format";
 import { guessCategory, guessFromLink, resolveShopLink } from "@/lib/link-guess";
-import { addProduct, findMatches, type AddProductState, type ProductMatch } from "@/lib/product-actions";
+import {
+  addProduct,
+  findMatches,
+  findSimilar,
+  type AddProductState,
+  type ProductMatch,
+  type SimilarProduct,
+} from "@/lib/product-actions";
 import { shrinkInputPhoto } from "@/lib/shrink-photo";
 
 const inputClass =
@@ -18,6 +26,61 @@ function Thumb({ src, alt }: { src: string | null; alt: string }) {
     <img src={src} alt={alt} className="h-12 w-12 flex-none rounded-[3px] object-cover" />
   ) : (
     <span className="h-12 w-12 flex-none rounded-[3px] ph-grad" />
+  );
+}
+
+/**
+ * "Similar in Discover": other products in the same category, closest in price first,
+ * so pasting a link also shows what else Cometcart has (and whether any cost less).
+ */
+function SimilarInDiscover({ category, items, price }: { category: string; items: SimilarProduct[]; price: number }) {
+  const hasPrice = price > 0;
+  const sorted = [...items].sort((a, b) => (hasPrice ? Math.abs(a.lowest - price) - Math.abs(b.lowest - price) : a.lowest - b.lowest));
+  const from = Math.min(...items.map((i) => i.lowest));
+  const cheaper = hasPrice ? items.filter((i) => i.lowest < price).length : 0;
+  return (
+    <section aria-labelledby="similar-title" className="grid gap-2 rounded-[4px] border border-edge bg-card p-3">
+      <h2 id="similar-title" className="font-display text-xl font-semibold">
+        Similar in Discover
+      </h2>
+      <p className="text-sm text-soft" aria-live="polite">
+        {items.length} {items.length === 1 ? "product" : "products"} in {category}, from {formatRand(from)}
+        {hasPrice && (cheaper ? `. ${cheaper} cost${cheaper === 1 ? "s" : ""} less than ${formatRand(price)}.` : `. None cost less than ${formatRand(price)}.`)}
+      </p>
+      <ul className="grid gap-2">
+        {sorted.slice(0, 4).map((m) => {
+          const less = hasPrice && m.lowest < price ? price - m.lowest : 0;
+          return (
+            <li key={m.id}>
+              <Link
+                href={`/product/${m.id}`}
+                target="_blank"
+                rel="noopener"
+                className="flex w-full items-center gap-3 rounded-[3px] border border-line bg-bg p-2.5 hover:border-mute"
+              >
+                <Thumb src={m.image} alt="" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{m.name}</span>
+                  <span className="block text-sm text-mute">{m.summary}</span>
+                </span>
+                {less > 0 && (
+                  <span className="flex-none rounded-full bg-warm px-2 py-[3px] text-xs font-bold text-[#04211b]">
+                    {formatRand(less)} less
+                  </span>
+                )}
+                <span className="sr-only">(opens in a new tab)</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {items.length > 4 && (
+        <Link href={`/discover?cat=${encodeURIComponent(category)}`} target="_blank" rel="noopener" className="text-sm text-acc underline">
+          See all {items.length} in {category}
+        </Link>
+      )}
+      <p className="text-xs text-mute">These open in a new tab, so you won’t lose what you’ve typed here.</p>
+    </section>
   );
 }
 
@@ -48,6 +111,19 @@ export function AddProductForm({ forProduct, owner = false }: { forProduct?: Pro
   const edited = useRef({ shop: false, name: false, category: false });
   const lastLookup = useRef("");
   const priceRef = useRef<HTMLInputElement>(null);
+  const [similar, setSimilar] = useState<{ category: string; items: SimilarProduct[] } | null>(null);
+
+  // Load "Similar in Discover" whenever the category is known or changes.
+  useEffect(() => {
+    if (forProduct || !hasLink || !category) return;
+    let live = true;
+    findSimilar(category).then((items) => {
+      if (live) setSimilar({ category, items });
+    });
+    return () => {
+      live = false;
+    };
+  }, [category, hasLink, forProduct]);
 
   function onLink(value: string) {
     const link = resolveShopLink(value);
@@ -197,6 +273,13 @@ export function AddProductForm({ forProduct, owner = false }: { forProduct?: Pro
           ) : null}
         </div>
       )}
+
+      {(() => {
+        if (forProduct || sameLink || !similar || similar.category !== category) return null;
+        const skip = new Set((matches ?? []).map((m) => m.id));
+        const items = similar.items.filter((i) => !skip.has(i.id));
+        return items.length ? <SimilarInDiscover category={category} items={items} price={Number(price) || 0} /> : null;
+      })()}
 
       <div hidden={!ready} className="grid gap-3">
         <label className={labelClass}>

@@ -61,6 +61,21 @@ export async function findMatches(rawLink: string): Promise<{ sameLink: ProductM
   return { sameLink: null, matches };
 }
 
+export type SimilarProduct = ProductMatch & { lowest: number; shops: number };
+
+/**
+ * "Similar in Discover": products already on Cometcart in the same category, so someone pasting
+ * a link can see what else is here before they buy. Only real Discover products, lowest price each.
+ */
+export async function findSimilar(category: string): Promise<SimilarProduct[]> {
+  if (!(CATEGORIES as readonly string[]).includes(category)) return [];
+  const catalogue = await getCatalogue();
+  return catalogue
+    .filter((p) => p.category === category && p.offers.length)
+    .slice(0, 24)
+    .map((p) => ({ ...toMatch(p), lowest: lowestOffer(p.offers).priceZar, shops: p.offers.length }));
+}
+
 function toMatch(p: Product): ProductMatch {
   const shops = p.offers.length;
   return {
