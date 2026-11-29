@@ -17,7 +17,7 @@ All photos below are from **Pexels**. They were downloaded on 3 Nov 2026 at 1200
 | File | Shows | Photographer | Pexels page | Notes |
 |---|---|---|---|---|
 | top.jpg | Plain white crew-neck T-shirt on light grey | Mr. Mockup | https://www.pexels.com/photo/a-blank-white-shirt-12025472/ | |
-| jeans.jpg | Folded blue jeans on white | Castorly Stock | https://www.pexels.com/photo/blue-denim-jeans-4109798/ | |
+| jeans.jpg (no longer shown, replaced 29 Nov 2026) | Folded blue jeans on white | Castorly Stock | https://www.pexels.com/photo/blue-denim-jeans-4109798/ | |
 | sneakers.jpg | Cream leather sneakers from above | Kaboompics.com | https://www.pexels.com/photo/top-close-up-view-of-white-sneaker-shoes-on-light-floor-panels-7193625/ | Cropped to the top 4:3 area |
 | handbag.jpg (no longer shown, replaced 29 Nov 2026) | Blue and tan tote bags on white | Valentin Ivantsov | https://www.pexels.com/photo/stylish-blue-and-tan-tote-bags-on-white-background-36367488/ | |
 | armchair.jpg | Wooden armchair with grey cushions | José Miguel Nivar | https://www.pexels.com/photo/soft-wooden-armchair-17488642/ | Converted from PNG to JPEG |
@@ -48,4 +48,5 @@ Added 29 Nov 2026. Same Pexels License as above. These are not saved here; the s
 |---|---|---|---|
 | Headphones | White wireless headphones on white | Sound On | https://www.pexels.com/photo/white-wireless-headphones-3394650/ |
 | TVs | TV on a wood-panelled wall, white couch, bright living room | Wilcle Nunes | https://www.pexels.com/photo/a-modern-living-room-with-a-white-couch-and-a-tv-27164969/ |
-| Bags | Black and tan leather handbags on white | José Martin Segura Benites | https://www.pexels.com/photo/brown-and-black-bags-27046143/ |
+| Bags | Grey, blush, tan, cream and black handbags in a row on white | aaron tannando | https://www.pexels.com/photo/assorted-leather-handbags-8335273/ |
+| Pants | White wide-leg trousers on white (legs and feet only) | Tima Miroshnichenko | https://www.pexels.com/photo/a-person-wearing-white-pants-7880056/ |
