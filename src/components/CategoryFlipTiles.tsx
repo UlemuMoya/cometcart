@@ -5,9 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import { COLOUR_CYCLE as COLOURS } from "@/components/CategoryIcon";
 import { CATEGORIES } from "@/lib/categories";
 
+// Every category plus one "Everything" tile, so the tiles fill even rows (3 rows of 6).
+const ALL = "Everything";
+const TILES: string[] = [...CATEGORIES, ALL];
 
-const discover = (cat: string, max?: number) =>
-  `/discover?cat=${encodeURIComponent(cat)}${max ? `&max=${max}` : ""}`;
+const discover = (cat: string, max?: number) => {
+  const q = new URLSearchParams();
+  if (cat !== ALL) q.set("cat", cat);
+  if (max) q.set("max", String(max));
+  return `/discover${q.size ? `?${q}` : ""}`;
+};
 
 const optionClass = "flex h-[38px] items-center justify-center rounded-[3px] border border-line bg-bg text-sm hover:border-mute";
 
@@ -26,11 +33,11 @@ export function CategoryFlipTiles() {
   }, [flipped]);
 
   return (
-    <ul className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-8 md:overflow-visible md:px-0">
-      {CATEGORIES.map((c, i) => {
+    <ul className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0">
+      {TILES.map((c, i) => {
         const [from, to] = COLOURS[i % COLOURS.length];
         return (
-          <li key={c} className="relative h-44 w-[148px] flex-none md:h-40 md:w-auto">
+          <li key={c} className="relative h-44 w-[148px] flex-none md:h-32 md:w-auto">
             {flipped === c ? (
               <div className="flip-in absolute inset-0 flex flex-col gap-1 rounded-[4px] border border-line bg-card p-2">
                 <button
@@ -72,7 +79,7 @@ export function CategoryFlipTiles() {
                   <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" />
                   <path d="M3 21v-5h5" />
                 </svg>
-                <span className="font-display text-[25px] font-semibold [text-shadow:0_1px_6px_rgba(0,0,0,.35)] md:text-[19px] lg:text-[21px]">{c}</span>
+                <span className="font-display text-[25px] font-semibold [text-shadow:0_1px_6px_rgba(0,0,0,.35)] md:text-[22px]">{c}</span>
               </button>
             )}
           </li>
