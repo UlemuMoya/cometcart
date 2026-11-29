@@ -123,3 +123,17 @@ export async function unreserveGift(code: string, productId: string, token: stri
   const { data } = await supabase.rpc("unreserve_gift", { code, product: productId, token });
   return data === true;
 }
+
+/** From the wishlist: add several products to one registry at once (skips ones already there). */
+export async function addAllToRegistry(_prev: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await signedIn("/wishlist");
+  const registryId = text(form, "registryId");
+  const ids = form.getAll("productId").map(String).filter((id) => UUID.test(id)).slice(0, 200);
+  if (!UUID.test(registryId)) return { error: "Please choose a registry." };
+  if (!ids.length) return { error: "There’s nothing to add yet." };
+  const { error } = await supabase
+    .from("wishlist_items")
+    .upsert(ids.map((product_id) => ({ wishlist_id: registryId, product_id })), { ignoreDuplicates: true });
+  if (error) return { error: "Couldn’t add them. Please try again." };
+  return { message: `Added ${ids.length} ${ids.length === 1 ? "item" : "items"} to your registry.` };
+}

@@ -376,6 +376,16 @@ export function AddProductForm({ forProduct, owner = false }: { forProduct?: Pro
           </>
         )}
 
+        {isNew && !owner && (
+          <label className="flex items-start gap-2 rounded-[4px] border border-line p-3 text-sm">
+            <input name="requestIt" type="checkbox" defaultChecked className="mt-1" />
+            <span>
+              <strong>Ask Cometcart to add it to Discover</strong>, compared at 3 shops, so you and everyone else can see
+              the best price. You can follow it under Your item requests.
+            </span>
+          </label>
+        )}
+
         {isNew && owner && (
           <label className="flex items-start gap-2 rounded-[4px] border border-line p-3 text-sm">
             <input

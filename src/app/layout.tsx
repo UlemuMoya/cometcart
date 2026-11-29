@@ -80,6 +80,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Privacy policy
             </Link>
             {" · "}
+            <Link href="/request" className="text-acc underline">
+              Request an item
+            </Link>
+            {" · "}
             <Link href="/list-your-shop" className="text-acc underline">
               List your shop
             </Link>

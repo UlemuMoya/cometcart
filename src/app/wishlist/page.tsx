@@ -5,9 +5,11 @@ import { PageIntro } from "@/components/PageIntro";
 import { PriceAlertsSwitch } from "@/components/PriceAlertsSwitch";
 import { ProductCard } from "@/components/ProductCard";
 import { ShareButtons } from "@/components/ShareButtons";
+import { AddAllToRegistryForm } from "@/components/RegistryForms";
 import { DeleteWishlistButton, RenameForm } from "@/components/WishlistTools";
 import { getMyFinds, getProducts } from "@/lib/catalogue";
 import type { Product } from "@/lib/types";
+import { getMyRegistries } from "@/lib/registry";
 import { getMyWishlist } from "@/lib/wishlist";
 import { newShareLink, setPublic } from "@/lib/wishlist-actions";
 import type { Metadata } from "next";
@@ -34,11 +36,11 @@ export default function WishlistPage() {
 
 const ghostClass = "rounded-[3px] border border-line px-[18px] py-3 font-semibold hover:border-mute";
 
-function ItemGrid({ items }: { items: Product[] }) {
+function ItemGrid({ items, registries }: { items: Product[]; registries?: { id: string; name: string }[] }) {
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
       {items.map((p, i) => (
-        <ProductCard key={p.id} index={i} product={p} saved />
+        <ProductCard key={p.id} index={i} product={p} saved registries={registries} />
       ))}
     </div>
   );
@@ -62,7 +64,8 @@ async function MyWishlist() {
     );
 
   // Products saved from Discover, plus products you added from shop links (only you see those).
-  const [saved, finds] = await Promise.all([getProducts(list?.productIds ?? []), getMyFinds()]);
+  const [saved, finds, myRegistries] = await Promise.all([getProducts(list?.productIds ?? []), getMyFinds(), getMyRegistries()]);
+  const registries = myRegistries.map((r) => ({ id: r.id, name: r.name }));
   const items = [...finds, ...saved.filter((p) => p.listed)];
 
   if (!items.length)
@@ -83,7 +86,7 @@ async function MyWishlist() {
   if (!list)
     return (
       <>
-        <ItemGrid items={items} />
+        <ItemGrid items={items} registries={registries} />
         <p className="mt-6 text-mute">Save a product from Discover to get a link you can share.</p>
       </>
     );
@@ -106,7 +109,12 @@ async function MyWishlist() {
         </p>
         <ShareButtons url={shareUrl} title={list.name} text={`${list.name} on Cometcart:`} primary />
       </div>
-      <ItemGrid items={items} />
+      {registries.length > 0 && (
+        <div className="mb-5 rounded-[4px] border border-line bg-card p-3">
+          <AddAllToRegistryForm productIds={items.map((p) => p.id)} registries={registries} />
+        </div>
+      )}
+      <ItemGrid items={items} registries={registries} />
 
       <h2 className="sec-title">Settings</h2>
       <div className="grid gap-6">

@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState, useSyncExternalStore, useTransition } from "react";
 import type { FormState } from "@/lib/auth-actions";
 import {
+  addAllToRegistry,
   addToRegistry,
   createRegistry,
   reserveGift,
@@ -127,6 +129,82 @@ export function AddToRegistryForm({ productId, registries }: { productId: string
       </select>
       <button type="submit" disabled={pending} className={ghostClass}>
         {pending ? "Adding…" : "Add"}
+      </button>
+      <Status state={state} />
+    </form>
+  );
+}
+
+/**
+ * On a product card (Discover, wishlist): a small "Add to registry" menu listing your registries.
+ * One tap adds it; with no registries yet it links to making one.
+ */
+export function CardRegistryMenu({ productId, registries }: { productId: string; registries: { id: string; name: string }[] }) {
+  const [state, action, pending] = useActionState(addToRegistry, {});
+  return (
+    <details className="group relative w-full text-sm">
+      <summary className="cursor-pointer list-none rounded-[3px] px-1 py-1 text-center text-acc underline-offset-2 hover:underline [&::-webkit-details-marker]:hidden">
+        🎁 Add to registry
+      </summary>
+      <div className="mt-1 grid gap-1.5 rounded-[4px] border border-line bg-bg p-2">
+        {registries.length ? (
+          <form action={action} className="grid gap-1.5">
+            <input type="hidden" name="productId" value={productId} />
+            {registries.map((r) => (
+              <button
+                key={r.id}
+                type="submit"
+                name="registryId"
+                value={r.id}
+                disabled={pending}
+                className="truncate rounded-[3px] border border-line px-2 py-1.5 text-left hover:border-mute disabled:opacity-60"
+              >
+                {r.name}
+              </button>
+            ))}
+          </form>
+        ) : (
+          <Link href="/registry" className="text-acc underline">
+            Make a registry first
+          </Link>
+        )}
+        <Status state={state} />
+      </div>
+    </details>
+  );
+}
+
+/** On the wishlist: add everything in it to one of your registries. */
+export function AddAllToRegistryForm({ productIds, registries }: { productIds: string[]; registries: { id: string; name: string }[] }) {
+  const [state, action, pending] = useActionState(addAllToRegistry, {});
+  return (
+    <form action={action} className="flex flex-wrap items-center gap-2 text-sm">
+      {productIds.map((id) => (
+        <input key={id} type="hidden" name="productId" value={id} />
+      ))}
+      <label htmlFor="all-to-registry" className="text-mute">
+        🎁 Add everything to a registry
+      </label>
+      <select
+        id="all-to-registry"
+        name="registryId"
+        required
+        defaultValue={registries.length === 1 ? registries[0].id : ""}
+        className="min-w-0 rounded-[3px] border border-line bg-card px-2.5 py-2 text-ink"
+      >
+        {registries.length > 1 && (
+          <option value="" disabled>
+            Choose a registry
+          </option>
+        )}
+        {registries.map((r) => (
+          <option key={r.id} value={r.id}>
+            {r.name}
+          </option>
+        ))}
+      </select>
+      <button type="submit" disabled={pending} className={ghostClass}>
+        {pending ? "Adding…" : `Add ${productIds.length}`}
       </button>
       <Status state={state} />
     </form>

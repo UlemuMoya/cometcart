@@ -4,6 +4,7 @@ import { isOwnPhoto } from "@/lib/photos";
 import Link from "next/link";
 import { formatRand, isStale, lowestOffer, priceNote } from "@/lib/format";
 import type { Product } from "@/lib/types";
+import { CardRegistryMenu } from "./RegistryForms";
 import { RemoveFindButton } from "./RemoveFindButton";
 import { SaveButton } from "./SaveButton";
 
@@ -14,9 +15,11 @@ type Props = {
   saved: boolean;
   /** Position in its row or grid, so colours follow the site-wide order. */
   index?: number;
+  /** The visitor's gift registries; when given, the card offers "Add to registry". */
+  registries?: { id: string; name: string }[];
 };
 
-export function ProductCard({ product, badge, saved, index }: Props) {
+export function ProductCard({ product, badge, saved, index, registries }: Props) {
   const best = lowestOffer(product.offers);
   const shops = product.offers.length;
   const highest = Math.max(...product.offers.map((o) => o.priceZar));
@@ -83,6 +86,7 @@ export function ProductCard({ product, badge, saved, index }: Props) {
               }`}
             />
           )}
+          {registries && <CardRegistryMenu productId={product.id} registries={registries} />}
         </div>
       </div>
     </article>

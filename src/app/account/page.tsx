@@ -69,10 +69,18 @@ async function Account({ searchParams }: Pick<PageProps<"/account">, "searchPara
         <Link href="/reset-password" className={ghostClass}>
           Change password
         </Link>
+        <Link href="/request" className={ghostClass}>
+          Your item requests
+        </Link>
         {(await isOwner(user.id)) && (
-          <Link href="/manage" className={ghostClass}>
-            Manage Discover
-          </Link>
+          <>
+            <Link href="/manage" className={ghostClass}>
+              Manage Discover
+            </Link>
+            <Link href="/manage/requests" className={ghostClass}>
+              Item requests (owner)
+            </Link>
+          </>
         )}
       </div>
 
@@ -86,7 +94,7 @@ async function Account({ searchParams }: Pick<PageProps<"/account">, "searchPara
         </ul>
         <p className="mb-4">
           Shop prices you added to products in Discover stay, so other shoppers can still compare,
-          but they’re no longer linked to you.
+          but they’re no longer linked to you. The same goes for items you requested.
         </p>
       </div>
       <DeleteAccountForm />

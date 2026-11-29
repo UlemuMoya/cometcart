@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PageIntro } from "@/components/PageIntro";
 import { ProductCard } from "@/components/ProductCard";
+import { RequestItemForm } from "@/components/RequestItemForm";
 import { getCatalogue, getTrending } from "@/lib/catalogue";
 import { CATEGORIES } from "@/lib/categories";
 import { formatRand } from "@/lib/format";
 import { searchProducts, type PriceRange } from "@/lib/search";
+import { getMyRegistries } from "@/lib/registry";
 import { getSavedIds } from "@/lib/wishlist";
 import type { Metadata } from "next";
 
@@ -87,7 +89,9 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
     max: amount(params.max),
   };
 
-  const [catalogue, savedIds] = await Promise.all([getCatalogue(), getSavedIds()]);
+  const [catalogue, savedIds, myRegistries] = await Promise.all([getCatalogue(), getSavedIds(), getMyRegistries()]);
+  // Signed-in people get "Add to registry" on each card (savedIds is undefined when signed out).
+  const registries = savedIds === undefined ? undefined : myRegistries.map((r) => ({ id: r.id, name: r.name }));
   const { query, range, results, overBudget, related, category, categoryTyped } = searchProducts(catalogue, f.q, f.cat, {
     min: f.min,
     max: f.max,
@@ -259,7 +263,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
           {results.length ? (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
               {results.map((p, i) => (
-                <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
+                <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} registries={registries} />
               ))}
             </div>
           ) : (
@@ -272,18 +276,31 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
                   Paste a link
                 </Link>
               </p>
+              {/* Ask for it: the daily update finds it at 3 shops and adds it. */}
+              <div className="mb-8">
+                <RequestItemForm what={[f.q, f.cat ?? ""].filter(Boolean).join(" ")} />
+              </div>
               {/* So a search that finds nothing isn't a dead end. */}
               {popular.length > 0 && (
                 <>
                   <h2 className="mb-3 font-display text-2xl font-semibold">Popular in Discover</h2>
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
                     {popular.map((p, i) => (
-                      <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
+                      <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} registries={registries} />
                     ))}
                   </div>
                 </>
               )}
             </>
+          )}
+          {results.length > 0 && (
+            <p className="mt-6 text-sm text-mute">
+              Not what you’re after?{" "}
+              <Link href={`/request${f.q ? `?what=${encodeURIComponent(f.q)}` : ""}`} className="text-acc underline">
+                Request an item
+              </Link>{" "}
+              and we’ll add it, compared at 3 shops.
+            </p>
           )}
         </div>
       </div>

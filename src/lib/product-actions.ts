@@ -297,6 +297,9 @@ export async function addProduct(_prev: AddProductState, form: FormData): Promis
 
   // Owner ticked "Put it in Discover". The database refuses this for anyone else.
   if (form.get("listed") === "on") await supabase.rpc("set_listed", { product: product.id, show: true });
+  // "Ask Cometcart to add it": a request the daily update picks up (finds 2 more shops, adds it to Discover).
+  if (form.get("requestIt") === "on")
+    await supabase.from("item_requests").insert({ what: name, link: url, user_id: auth.user.id });
 
   redirect(`/product/${product.id}`);
 }

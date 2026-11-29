@@ -56,6 +56,10 @@ export default function PrivacyPage() {
           and any photo you upload.
         </li>
         <li>
+          <strong>Items you request:</strong> what you asked for, and the link and budget if you gave them. If you’re
+          signed in, the request is linked to your account so you can follow it; if not, it isn’t linked to anyone.
+        </li>
+        <li>
           <strong>Price-drop notifications, if you allow them:</strong> the address your browser gives us for sending
           notifications to that device. Turn them off at any time on your Wishlist page.
         </li>
