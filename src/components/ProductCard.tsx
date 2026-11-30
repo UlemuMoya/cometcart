@@ -3,6 +3,7 @@ import { CategoryTile, categoryWash, washAt } from "@/components/CategoryIcon";
 import { isOwnPhoto } from "@/lib/photos";
 import Link from "next/link";
 import { formatRand, isStale, lowestOffer, priceNote } from "@/lib/format";
+import { badgeSaving } from "@/lib/sort";
 import type { Product } from "@/lib/types";
 import { CardRegistryMenu } from "./RegistryForms";
 import { RemoveFindButton } from "./RemoveFindButton";
@@ -26,12 +27,19 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
   // Added by the visitor from a shop link: it lives only in their wishlist.
   const ownFind = product.listed === false;
   badge ??= ownFind ? "Only you can see this" : undefined;
+  // Same rule and look as the home page's "Biggest savings today": identical products only.
+  const save = badgeSaving(product);
 
   return (
     <article className="lift relative flex h-full flex-col overflow-hidden rounded-[4px] border border-edge bg-card">
-      {badge && (
-        <span className="absolute left-2 top-2 z-10 rounded-[3px] btn-grad px-2 py-[3px] text-xs text-white">
-          {badge}
+      {(badge || save) && (
+        <span className="absolute left-2 top-2 z-10 flex flex-col items-start gap-1">
+          {badge && <span className="rounded-[3px] btn-grad px-2 py-[3px] text-xs text-white">{badge}</span>}
+          {save && (
+            <span className="rounded-full bg-warm px-2 py-[3px] text-xs font-bold text-[#04211b]">
+              Save {formatRand(save)}
+            </span>
+          )}
         </span>
       )}
       <div className="relative aspect-[4/3]" style={{ background: index === undefined ? categoryWash(product.category) : washAt(index) }}>

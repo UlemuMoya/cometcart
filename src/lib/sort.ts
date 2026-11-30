@@ -26,6 +26,15 @@ export function saving(p: Product): number {
   return Math.max(...prices) - Math.min(...prices);
 }
 
+/** Savings smaller than this aren't badged, as on the home page's "Biggest savings today". */
+export const MIN_SAVING = 20;
+
+/** The saving to badge on a card, or null when there's no real saving worth showing. */
+export function badgeSaving(p: Product): number | null {
+  const s = saving(p);
+  return s >= MIN_SAVING ? s : null;
+}
+
 /** Reorders products without dropping any. Ties keep the cheapest first. */
 export function sortProducts(products: Product[], sort: Sort): Product[] {
   const byPrice = [...products].sort((a, b) => cheapest(a) - cheapest(b));
