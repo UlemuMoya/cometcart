@@ -49,7 +49,6 @@ export default function DiscoverPage(props: PageProps<"/discover">) {
     <section>
       <PageIntro
         title="Describe it. Compare it. Keep it."
-        intro="Search in your own words, see the same product at different shops, and save it to a wishlist you can share."
       />
       <Suspense fallback={<p className="text-mute">Loading products…</p>}>
         <Results searchParams={props.searchParams} />
@@ -125,13 +124,11 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
     `block whitespace-nowrap rounded-[3px] border px-3.5 py-[7px] text-sm ${
       current ? "btn-grad border-transparent" : "border-line bg-card hover:border-mute"
     }`;
-  const fieldClass =
-    "w-full min-w-0 rounded-[3px] border border-line bg-card px-2.5 py-2 text-sm placeholder:text-mute";
 
-  // The price ranges plus your own min and max, shown as a side panel or (on phones) folded away.
+  // The price ranges, shown as a side panel or (on phones) folded away. Typing "under R1500"
+  // into search sets any other budget.
   const priceFilter = (
-    <>
-      <ul className="flex flex-wrap gap-2 md:flex-col">
+    <ul className="flex flex-wrap gap-2 md:flex-col">
         {PRICE_RANGES.map((r) => {
           const current = r.min === f.min && r.max === f.max;
           return (
@@ -146,41 +143,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
             </li>
           );
         })}
-      </ul>
-      <form action="/discover" className="mt-4 grid gap-2 border-t border-line pt-4">
-        {f.q && <input type="hidden" name="q" value={f.q} />}
-        {f.cat && <input type="hidden" name="cat" value={f.cat} />}
-        {f.sort !== "price" && <input type="hidden" name="sort" value={f.sort} />}
-        <span className="text-sm text-mute">Your own range (R)</span>
-        <div className="flex items-center gap-2">
-          <input
-            name="min"
-            inputMode="numeric"
-            defaultValue={f.min ?? ""}
-            placeholder="Min"
-            aria-label="Minimum price in rand"
-            className={fieldClass}
-          />
-          <span aria-hidden="true" className="text-mute">
-            –
-          </span>
-          <input
-            name="max"
-            inputMode="numeric"
-            defaultValue={f.max ?? ""}
-            placeholder="Max"
-            aria-label="Maximum price in rand"
-            className={fieldClass}
-          />
-        </div>
-        <button
-          type="submit"
-          className="rounded-[3px] border border-line px-3 py-2 text-sm font-semibold hover:border-mute"
-        >
-          Apply
-        </button>
-      </form>
-    </>
+    </ul>
   );
 
   return (
@@ -210,15 +173,6 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
           Search
         </button>
       </form>
-      {/* Until Cometcart's own photo search arrives (step 7). */}
-      <p className="-mt-1 mb-4 text-sm text-mute">
-        <span aria-hidden="true">📷 </span>
-        <strong className="font-semibold text-ink">Have a photo?</strong> Use{" "}
-        <a href="https://lens.google/" target="_blank" rel="noopener" className="text-acc underline">
-          Google Lens<span className="sr-only"> (opens in a new tab)</span>
-        </a>{" "}
-        on your phone to find the product’s name, then search for it here.
-      </p>
 
       <nav aria-label="Categories" className="mb-5">
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
