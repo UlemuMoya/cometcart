@@ -24,12 +24,12 @@
   color-scheme: dark;
 }
 
-/* A deep version of the button gradient (teal → indigo → purple), dark enough for easy reading. */
+/* Aurora purple: deep indigo through purple to plum, dark enough for easy reading. */
 body {
   background:
-    radial-gradient(ellipse 80% 40% at 15% -5%, rgba(61, 255, 178, 0.16), transparent 70%),
-    radial-gradient(ellipse 70% 40% at 85% 0%, rgba(139, 92, 246, 0.22), transparent 70%),
-    linear-gradient(120deg, #063a33 0%, #10195a 55%, #36115c 100%),
+    radial-gradient(ellipse 80% 40% at 15% -5%, rgba(139, 92, 246, 0.18), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 85% 0%, rgba(192, 38, 211, 0.18), transparent 70%),
+    linear-gradient(120deg, #1a1460 0%, #3a1278 55%, #5a1280 100%),
     var(--color-bg);
   background-attachment: fixed;
   color: var(--color-ink);
@@ -43,15 +43,15 @@ body {
 }
 
 @layer components {
-  /* Main call-to-action gradient: teal-green through blue to violet. */
+  /* Main call-to-action gradient: violet through purple to magenta (Aurora purple). */
   .btn-grad {
-    background: linear-gradient(120deg, #0b7f68, #4a3fd0 60%, #8a2fc0);
+    background: linear-gradient(120deg, #6d28d9, #8a2fc0 55%, #c026d3);
     color: #fff;
   }
 
-  /* Stand-in when a product has no photo: the aurora (green, indigo, violet). */
+  /* Stand-in when a product has no photo: indigo, purple and plum. */
   .ph-grad {
-    background: linear-gradient(135deg, #0b5f4a, #2f2480 60%, #6b2470);
+    background: linear-gradient(135deg, #2f2480, #5a1280 60%, #8a2fc0);
   }
 
   /* Section headings with the aurora underline. */
@@ -63,7 +63,7 @@ body {
     margin: 34px 0 12px;
     padding-bottom: 6px;
     border-bottom: 2px solid transparent;
-    border-image: linear-gradient(90deg, #19d68f, #8b5cf6, #e879f9) 1;
+    border-image: linear-gradient(90deg, #7c3aed, #c026d3, #e879f9) 1;
   }
 
   /* The home page heading block: one solid colour so the text reads clearly. */
