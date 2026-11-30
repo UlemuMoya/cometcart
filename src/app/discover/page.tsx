@@ -3,10 +3,12 @@ import { Suspense } from "react";
 import { PageIntro } from "@/components/PageIntro";
 import { ProductCard } from "@/components/ProductCard";
 import { RequestItemForm } from "@/components/RequestItemForm";
+import { SortSelect } from "@/components/SortSelect";
 import { getCatalogue, getTrending } from "@/lib/catalogue";
 import { CATEGORIES } from "@/lib/categories";
 import { formatRand } from "@/lib/format";
 import { searchProducts, type PriceRange } from "@/lib/search";
+import { parseSort, sortProducts, SORTS, type Sort } from "@/lib/sort";
 import { getMyRegistries } from "@/lib/registry";
 import { getSavedIds } from "@/lib/wishlist";
 import type { Metadata } from "next";
@@ -16,7 +18,7 @@ import type { Metadata } from "next";
 export async function generateMetadata(props: PageProps<"/discover">): Promise<Metadata> {
   const params = await props.searchParams;
   const cat = typeof params.cat === "string" && (CATEGORIES as readonly string[]).includes(params.cat) ? params.cat : null;
-  const filtered = ["q", "min", "max"].some((k) => typeof params[k] === "string" && params[k] !== "");
+  const filtered = ["q", "min", "max", "sort"].some((k) => typeof params[k] === "string" && params[k] !== "");
   const title = cat ? `${cat}: compare prices` : "Discover";
   const description = cat
     ? `Compare ${cat.toLowerCase()} prices at different shops side by side, cheapest first, each with the date it was checked.`
@@ -41,7 +43,7 @@ const PRICE_RANGES: { label: string; min: number | null; max: number | null }[] 
   { label: "Over R5 000", min: 5000, max: null },
 ];
 
-type Filters = { q: string; cat: string | null; min: number | null; max: number | null };
+type Filters = { q: string; cat: string | null; min: number | null; max: number | null; sort: Sort };
 
 export default function DiscoverPage(props: PageProps<"/discover">) {
   return (
@@ -63,6 +65,7 @@ function href(f: Filters) {
   if (f.cat) params.set("cat", f.cat);
   if (f.min != null) params.set("min", String(f.min));
   if (f.max != null) params.set("max", String(f.max));
+  if (f.sort !== "price") params.set("sort", f.sort);
   const s = params.toString();
   return s ? `/discover?${s}` : "/discover";
 }
@@ -87,15 +90,19 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
     cat: (CATEGORIES as readonly string[]).includes(catParam) ? catParam : null,
     min: amount(params.min),
     max: amount(params.max),
+    sort: parseSort(params.sort),
   };
 
   const [catalogue, savedIds, myRegistries] = await Promise.all([getCatalogue(), getSavedIds(), getMyRegistries()]);
   // Signed-in people get "Add to registry" on each card (savedIds is undefined when signed out).
   const registries = savedIds === undefined ? undefined : myRegistries.map((r) => ({ id: r.id, name: r.name }));
-  const { query, range, results, overBudget, related, category, categoryTyped } = searchProducts(catalogue, f.q, f.cat, {
+  const { query, range, results: found, overBudget, related, category, categoryTyped } = searchProducts(catalogue, f.q, f.cat, {
     min: f.min,
     max: f.max,
   });
+  // The chosen order. Sorting never drops a product, only reorders them.
+  const results = sortProducts(found, f.sort);
+  const sortHrefs = Object.fromEntries(SORTS.map((s) => [s.value, href({ ...f, sort: s.value })])) as Record<Sort, string>;
 
   // Shown when nothing matches: the most saved and visited, topped up with the newest.
   const popular = results.length
@@ -145,6 +152,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
       <form action="/discover" className="mt-4 grid gap-2 border-t border-line pt-4">
         {f.q && <input type="hidden" name="q" value={f.q} />}
         {f.cat && <input type="hidden" name="cat" value={f.cat} />}
+        {f.sort !== "price" && <input type="hidden" name="sort" value={f.sort} />}
         <span className="text-sm text-mute">Your own range (R)</span>
         <div className="flex items-center gap-2">
           <input
@@ -183,6 +191,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
         {f.cat && <input type="hidden" name="cat" value={f.cat} />}
         {f.min != null && <input type="hidden" name="min" value={f.min} />}
         {f.max != null && <input type="hidden" name="max" value={f.max} />}
+        {f.sort !== "price" && <input type="hidden" name="sort" value={f.sort} />}
         <input
           type="search"
           name="q"
@@ -250,6 +259,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
           </details>
           <p className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-mute">
             <span aria-live="polite">{status}</span>
+            {results.length > 1 && <SortSelect current={f.sort} hrefs={sortHrefs} />}
             <Link
               href={`/request${f.q ? `?what=${encodeURIComponent(f.q)}` : ""}`}
               className="font-semibold text-acc underline"
@@ -260,7 +270,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
           <p className="mb-[18px] text-sm text-mute">
             Try
             {EXAMPLES.map((ex) => (
-              <Link key={ex} href={href({ q: ex, cat: null, min: null, max: null })} className="px-1.5 text-acc underline">
+              <Link key={ex} href={href({ q: ex, cat: null, min: null, max: null, sort: f.sort })} className="px-1.5 text-acc underline">
                 {ex}
               </Link>
             ))}

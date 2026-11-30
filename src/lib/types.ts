@@ -27,6 +27,8 @@ export type Product = {
   listed?: boolean;
   /** Who added it (a user id), if anyone. */
   addedBy?: string | null;
+  /** When it was added to Cometcart, for sorting by newest. */
+  createdAt?: string;
   /** Product page. Placeholder products have none yet. */
   href?: string;
 };

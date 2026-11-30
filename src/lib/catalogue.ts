@@ -24,11 +24,12 @@ type ProductRow = {
   listed: boolean;
   similar_items: boolean;
   added_by: string | null;
+  created_at: string;
   offers: OfferRow[];
 };
 
 const SELECT =
-  "id, name, category, image, description, listed, similar_items, added_by, offers (id, shop_name, price_zar, url, price_checked_at, added_by)";
+  "id, name, category, image, description, listed, similar_items, added_by, created_at, offers (id, shop_name, price_zar, url, price_checked_at, added_by)";
 
 // Discover is public, so it's read without the visitor's sign-in cookie.
 function publicClient() {
@@ -45,6 +46,7 @@ function toProduct(row: ProductRow): Product {
     listed: row.listed,
     similarItems: row.similar_items,
     addedBy: row.added_by,
+    createdAt: row.created_at,
     href: `/product/${row.id}`,
     offers: row.offers
       .map((o) => ({
