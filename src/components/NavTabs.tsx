@@ -7,15 +7,14 @@ const TABS = [
   { href: "/", label: "Home" },
   { href: "/discover", label: "Discover" },
   { href: "/wishlist", label: "Wishlist" },
-  { href: "/registry", label: "Registries" },
-  { href: "/add", label: "Add a product" },
 ];
 
 /** The main tabs. `current` is the highlighted tab, or null while it's unknown. */
 export function Tabs({ current }: { current: string | null }) {
   return TABS.map((tab) => {
-    // Also highlight the tab on its inner pages, e.g. Registries on /registry/123.
-    const isCurrent = current === tab.href || (tab.href !== "/" && !!current?.startsWith(`${tab.href}/`));
+    // Also highlight the tab on its inner pages. Gift registries live inside Wishlist.
+    const page = current?.startsWith("/registry") ? "/wishlist" : current;
+    const isCurrent = page === tab.href || (tab.href !== "/" && !!page?.startsWith(`${tab.href}/`));
     return (
       // On phones these tabs move to the bottom of the screen (BottomNav).
       <li key={tab.href} className="hidden md:block">

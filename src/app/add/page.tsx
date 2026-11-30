@@ -18,7 +18,7 @@ export default function AddProductPage(props: PageProps<"/add">) {
     <section>
       <PageIntro
         title="Add a product"
-        intro="Found something at a shop? Paste its link. If it’s in Discover, its price joins the comparison. If not, it’s saved to your wishlist, just for you."
+        intro="Paste a shop’s product link to add it to Discover, or to add that shop’s price to a comparison."
       />
       <Suspense fallback={<p className="text-mute">Loading…</p>}>
         <AddOrSignIn searchParams={props.searchParams} />
@@ -34,13 +34,26 @@ async function AddOrSignIn({ searchParams }: Pick<PageProps<"/add">, "searchPara
   if (!user)
     return (
       <div className="max-w-[460px] rounded-[4px] border border-line bg-card p-4">
-        <p>Sign in to add a product. It only takes a moment, and it means you can edit what you add.</p>
-        <p className="mt-3 flex gap-4">
+        <p>Can’t find a product on Cometcart? <Link href="/request" className="text-acc underline">Request an item</Link> and we’ll add it, compared at 3 shops.</p>
+        <p className="mt-3 text-sm text-mute">Adding products is for the site owner. Sign in if that’s you.</p>
+        <p className="mt-2">
           <Link href="/sign-in" className="text-acc underline">
             Sign in
           </Link>
-          <Link href="/sign-up" className="text-acc underline">
-            Create an account
+        </p>
+      </div>
+    );
+
+  // Adding products is how the owner fills Discover. Shoppers ask for missing items instead.
+  // (Anything a shopper added earlier stays in their wishlist; only adding new ones is closed.)
+  const owner = await isOwner(user.id);
+  if (!owner)
+    return (
+      <div className="max-w-[460px] rounded-[4px] border border-line bg-card p-4">
+        <p>Can’t find a product on Cometcart? Tell us what you’re after and we’ll add it, compared at 3 shops.</p>
+        <p className="mt-3">
+          <Link href="/request" className="text-acc underline">
+            Request an item
           </Link>
         </p>
       </div>
@@ -60,7 +73,6 @@ async function AddOrSignIn({ searchParams }: Pick<PageProps<"/add">, "searchPara
         }
       : undefined;
 
-  const owner = await isOwner(user.id);
   return (
     <>
       {owner && (

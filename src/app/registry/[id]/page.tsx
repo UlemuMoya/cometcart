@@ -78,11 +78,7 @@ async function Registry({ params }: Pick<PageProps<"/registry/[id]">, "params">)
         <Link href="/wishlist" className="text-acc underline">
           wishlist
         </Link>{" "}
-        and use <strong>🎁 Add to registry</strong>.{" "}
-        <Link href="/add" className="text-acc underline">
-          Add a product
-        </Link>{" "}
-        first for gifts from other shops.
+        and use <strong>🎁 Add to registry</strong>.
       </p>
       {gifts.length === 0 ? (
         <p className="mb-6 text-mute">No gifts yet.</p>

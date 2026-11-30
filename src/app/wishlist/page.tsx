@@ -74,12 +74,12 @@ async function MyWishlist() {
         Nothing saved yet. Tap “♡ Save to wishlist” on any product in{" "}
         <Link href="/discover" className="text-acc underline">
           Discover
+        </Link>{" "}
+        and it appears here. Can’t find something?{" "}
+        <Link href="/request" className="text-acc underline">
+          Request an item
         </Link>
-        , or{" "}
-        <Link href="/add" className="text-acc underline">
-          add a product from any shop
-        </Link>
-        , and it appears here.
+        .
       </p>
     );
 
@@ -109,11 +109,19 @@ async function MyWishlist() {
         </p>
         <ShareButtons url={shareUrl} title={list.name} text={`${list.name} on Cometcart:`} primary />
       </div>
-      {registries.length > 0 && (
-        <div className="mb-5 rounded-[4px] border border-line bg-card p-3">
-          <AddAllToRegistryForm productIds={items.map((p) => p.id)} registries={registries} />
-        </div>
-      )}
+      {/* Gift registries live here, inside Wishlist, rather than in the menu. */}
+      <div className="mb-5 grid gap-2 rounded-[4px] border border-line bg-card p-3">
+        <p className="text-sm text-mute">
+          <strong className="text-ink">Gift registries.</strong>{" "}
+          {registries.length > 0
+            ? `You have ${registries.length} gift registr${registries.length === 1 ? "y" : "ies"}. Guests can reserve gifts so nobody doubles up.`
+            : "Planning a birthday, wedding or baby shower? Turn saved items into a registry guests can reserve gifts from."}{" "}
+          <Link href="/registry" className="text-acc underline">
+            {registries.length > 0 ? "Open your registries" : "Create a gift registry"}
+          </Link>
+        </p>
+        {registries.length > 0 && <AddAllToRegistryForm productIds={items.map((p) => p.id)} registries={registries} />}
+      </div>
       <ItemGrid items={items} registries={registries} />
 
       <h2 className="sec-title">Settings</h2>

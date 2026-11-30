@@ -9,7 +9,6 @@ import { CATEGORIES } from "@/lib/categories";
 import { formatRand } from "@/lib/format";
 import { searchProducts, type PriceRange } from "@/lib/search";
 import { parseSort, sortProducts, SORTS, type Sort } from "@/lib/sort";
-import { getMyRegistries } from "@/lib/registry";
 import { getSavedIds } from "@/lib/wishlist";
 import type { Metadata } from "next";
 
@@ -93,9 +92,8 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
     sort: parseSort(params.sort),
   };
 
-  const [catalogue, savedIds, myRegistries] = await Promise.all([getCatalogue(), getSavedIds(), getMyRegistries()]);
-  // Signed-in people get "Add to registry" on each card (savedIds is undefined when signed out).
-  const registries = savedIds === undefined ? undefined : myRegistries.map((r) => ({ id: r.id, name: r.name }));
+  // Cards here keep just Compare and Save to wishlist; gifts go to registries from the Wishlist page.
+  const [catalogue, savedIds] = await Promise.all([getCatalogue(), getSavedIds()]);
   const { query, range, results: found, overBudget, related, category, categoryTyped } = searchProducts(catalogue, f.q, f.cat, {
     min: f.min,
     max: f.max,
@@ -279,7 +277,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
           {results.length ? (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
               {results.map((p, i) => (
-                <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} registries={registries} />
+                <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
               ))}
             </div>
           ) : (
@@ -287,10 +285,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
               <p className="px-2 pb-6 pt-4 text-mute">
                 {catalogue.length === 0
                   ? "No products yet. Be the first to add one you’ve found."
-                  : `No match for ${what || "that"}${category ? ` in ${category}` : ""} yet. Cometcart is new and growing. Try another word or price range, or add a product from any shop to save it.`}{" "}
-                <Link href="/add" className="text-acc underline">
-                  Add a product
-                </Link>
+                  : `No match for ${what || "that"}${category ? ` in ${category}` : ""} yet. Cometcart is new and growing. Try another word or price range, or request it below and we’ll add it.`}
               </p>
               {/* Ask for it: the daily update finds it at 3 shops and adds it. */}
               <div className="mb-8">
@@ -302,7 +297,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
                   <h2 className="mb-3 font-display text-2xl font-semibold">Popular in Discover</h2>
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
                     {popular.map((p, i) => (
-                      <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} registries={registries} />
+                      <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
                     ))}
                   </div>
                 </>
