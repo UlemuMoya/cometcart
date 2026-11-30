@@ -11,6 +11,21 @@ import type { Product } from "@/lib/types";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const STEPS = [
+  {
+    title: "Search",
+    text: "Describe what you want in your own words, like “air fryer under R1500”, or browse by category.",
+  },
+  {
+    title: "Compare",
+    text: "See the same product at different shops, cheapest first, with the date each price was checked.",
+  },
+  {
+    title: "Save and share",
+    text: "Keep favourites in your wishlist, share it on WhatsApp, or turn it into a gift registry.",
+  },
+];
+
 export default function Home(props: PageProps<"/">) {
   return (
     <>
@@ -21,9 +36,25 @@ export default function Home(props: PageProps<"/">) {
         <h1 className="mb-2 mt-1.5 font-display text-[clamp(38px,7vw,64px)] font-medium leading-none">
           Find anything. Compare every price. Save what you love.
         </h1>
-        <p className="text-soft">
-          Search any product in your own words, compare prices from different shops side by side,
-          and keep a wishlist you can share.
+        <p className="max-w-[62ch] text-soft">
+          Cometcart is a free price-comparison site for South African shoppers. Find a product once and
+          see what different shops charge for it, side by side, so you never pay more than you need to.
+        </p>
+        {/* How it works, in three steps. */}
+        <ol className="mt-6 grid gap-3 sm:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <li
+              key={step.title}
+              className="rounded-[4px] border border-[rgba(236,243,255,.14)] bg-[rgba(5,11,36,.45)] p-4"
+            >
+              <span className="font-display text-[15px] font-semibold text-warm">Step {i + 1}</span>
+              <h2 className="mt-0.5 font-display text-[26px] font-semibold leading-tight">{step.title}</h2>
+              <p className="mt-1 text-sm text-soft">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-sm text-soft">
+          Cometcart doesn’t sell anything. When you’re ready, you buy straight from the shop.
         </p>
       </section>
 
