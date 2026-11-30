@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { COLOUR_CYCLE as COLOURS } from "@/components/CategoryIcon";
 import { CATEGORIES } from "@/lib/categories";
-import { INSPIRATION } from "@/data/inspiration";
+import { EVERYTHING_PHOTO, INSPIRATION } from "@/data/inspiration";
 
 // Every category plus one "Everything" tile, so the tiles fill even rows (3 rows of 6).
 const ALL = "Everything";
@@ -19,7 +19,10 @@ const discover = (cat: string, max?: number) => {
 };
 
 // The licensed category photos (Pexels). Categories without one keep their colour.
-const PHOTOS = new Map(INSPIRATION.map((t) => [t.category as string, t]));
+const PHOTOS = new Map<string, { image: string; focus?: string; zoom?: number; zoomFrom?: string }>([
+  ...INSPIRATION.map((t) => [t.category as string, t] as const),
+  [ALL, EVERYTHING_PHOTO],
+]);
 
 const optionClass = "flex h-[38px] items-center justify-center rounded-[3px] border border-line bg-bg text-sm hover:border-mute";
 

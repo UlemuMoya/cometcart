@@ -50,3 +50,7 @@ Added 29 Nov 2026. Same Pexels License as above. These are not saved here; the s
 | TVs | TV on a wood-panelled wall, white couch, bright living room | Wilcle Nunes | https://www.pexels.com/photo/a-modern-living-room-with-a-white-couch-and-a-tv-27164969/ |
 | Bags | Grey, blush, tan, cream and black handbags in a row on white | aaron tannando | https://www.pexels.com/photo/assorted-leather-handbags-8335273/ |
 | Pants | White wide-leg trousers on white (legs and feet only) | Tima Miroshnichenko | https://www.pexels.com/photo/a-person-wearing-white-pants-7880056/ |
+| Speakers | Round fabric smart speaker on a white surface (no visible logo) | Anton | https://www.pexels.com/photo/portable-speaker-on-a-white-surface-4132534/ |
+| Everything | Two plain white paper shopping bags on light grey | Mr. Mockup | https://www.pexels.com/photo/blank-paper-bags-12024975/ |
+
+Speakers and Everything added 30 Nov 2026; Pexels License checked the same day.

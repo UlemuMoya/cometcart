@@ -43,6 +43,12 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
     focus: "55% 45%",
   },
   { category: "Watches", image: "/images/smartwatch.jpg", alt: "Smartwatch with a white strap" },
+  {
+    category: "Speakers",
+    image: "https://images.pexels.com/photos/4132534/pexels-photo-4132534.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Round fabric smart speaker on a white surface",
+    focus: "50% 55%",
+  },
   // The coffee machine, not the air fryer: no plain-background air fryer photo was available.
   {
     category: "Appliances",
@@ -56,3 +62,10 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
  *  so Inspiration reads as a mood board rather than a second list of every category. */
 const HOME_PICKS: Category[] = ["Bags", "Furniture", "Makeup", "Headphones", "Pants", "Lighting", "Fragrance", "TVs"];
 export const HOME_INSPIRATION = HOME_PICKS.map((c) => INSPIRATION.find((t) => t.category === c)!);
+
+/** The "Everything" tile in Shop by category (all of Discover). */
+export const EVERYTHING_PHOTO = {
+  image: "https://images.pexels.com/photos/12024975/pexels-photo-12024975.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  alt: "Two plain white paper shopping bags",
+  focus: "50% 60%",
+};
