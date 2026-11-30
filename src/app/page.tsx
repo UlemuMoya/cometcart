@@ -121,10 +121,13 @@ async function TopPicks() {
     <>
       <h2 className="sec-title">Top picks today</h2>
       <p className="-mt-2 mb-3 text-sm text-mute">Biggest savings first, plus what shoppers are saving and visiting.</p>
-      {/* A tidy grid, no sideways scrolling: 2 across on phones, 4 on wider screens. */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {/* Phones: swipe sideways through full-width cards (2 across is too cramped for prices).
+          Wider screens: a tidy row of 4, no scrolling. */}
+      <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
         {shown.map((p, i) => (
-          <ProductCard key={p.id} index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
+          <div key={p.id} className="w-[230px] flex-none md:w-auto">
+            <ProductCard index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
+          </div>
         ))}
       </div>
       <p className="mt-1.5 text-[13px] text-mute">
