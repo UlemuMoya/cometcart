@@ -27,7 +27,6 @@ const TABS = [
       </>
     ),
   },
-  { href: "/add", label: "Add link", icon: <path d="M5 12h14M12 5v14" /> },
 ];
 
 /** `current` is the highlighted tab, or null while the page address isn't known yet. */
@@ -37,7 +36,7 @@ export function BottomTabs({ current }: { current: string | null }) {
       aria-label="Main (phone)"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[rgba(8,16,52,.97)] pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-4">
         {TABS.map((tab) => {
           const on = current === tab.href || (tab.href !== "/" && !!current?.startsWith(`${tab.href}/`));
           return (

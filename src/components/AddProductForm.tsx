@@ -88,7 +88,16 @@ function SimilarInDiscover({ category, items, price }: { category: string; items
  * `forProduct`: opened from a product page to add another shop's price to it.
  * `owner`: the site owner, who may put a new product straight into Discover.
  */
-export function AddProductForm({ forProduct, owner = false }: { forProduct?: ProductMatch; owner?: boolean }) {
+export function AddProductForm({
+  forProduct,
+  owner = false,
+  initialLink,
+}: {
+  forProduct?: ProductMatch;
+  owner?: boolean;
+  /** A shop link pasted into a search box, filled in straight away. */
+  initialLink?: string;
+}) {
   const [state, action, pending] = useActionState<AddProductState, FormData>(addProduct, {});
   const [checking, startCheck] = useTransition();
   const [, startSave] = useTransition();
@@ -159,6 +168,15 @@ export function AddProductForm({ forProduct, owner = false }: { forProduct?: Pro
       if (!found.sameLink && !found.matches.length) setTimeout(() => priceRef.current?.focus(), 0);
     });
   }
+
+  // Fill in a link pasted into search, once, as if it had been pasted here.
+  const usedInitialLink = useRef(false);
+  useEffect(() => {
+    if (!initialLink || usedInitialLink.current) return;
+    usedInitialLink.current = true;
+    onLink(initialLink);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once, for the link it opened with
+  }, [initialLink]);
 
   function pick(next: string) {
     setChoice(next);

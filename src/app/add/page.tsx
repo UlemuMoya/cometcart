@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pastedLink } from "@/lib/pasted-link";
 import { Suspense } from "react";
 import { AddProductForm } from "@/components/AddProductForm";
 import { PageIntro } from "@/components/PageIntro";
@@ -31,12 +32,17 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function AddOrSignIn({ searchParams }: Pick<PageProps<"/add">, "searchParams">) {
   const user = await getCurrentUser();
+  // Opened from a product page's "Add another shop's price", or with a link pasted into search.
+  const { product: productParam, link: linkParam } = await searchParams;
+  const link = typeof linkParam === "string" ? pastedLink(linkParam) : null;
+  // After signing in, come back here with the pasted link still filled in.
+  const back = link ? `?next=${encodeURIComponent(`/add?link=${encodeURIComponent(link)}`)}` : "";
   if (!user)
     return (
       <div className="max-w-[460px] rounded-[4px] border border-line bg-card p-4">
         <p>Sign in to paste a product link. It only takes a moment, and it means you can edit what you add.</p>
         <p className="mt-3 flex gap-4">
-          <Link href="/sign-in" className="text-acc underline">
+          <Link href={`/sign-in${back}`} className="text-acc underline">
             Sign in
           </Link>
           <Link href="/sign-up" className="text-acc underline">
@@ -46,8 +52,6 @@ async function AddOrSignIn({ searchParams }: Pick<PageProps<"/add">, "searchPara
       </div>
     );
 
-  // Opened from a product page's "Add another shop's price".
-  const { product: productParam } = await searchParams;
   const id = typeof productParam === "string" && UUID.test(productParam) ? productParam : null;
   const product = id ? await getProduct(id) : null;
   const forProduct =
@@ -72,7 +76,7 @@ async function AddOrSignIn({ searchParams }: Pick<PageProps<"/add">, "searchPara
           to edit, change photos or remove products.
         </p>
       )}
-      <AddProductForm key={forProduct?.id ?? "new"} forProduct={forProduct} owner={owner} />
+      <AddProductForm key={forProduct?.id ?? link ?? "new"} forProduct={forProduct} owner={owner} initialLink={link ?? undefined} />
     </>
   );
 }

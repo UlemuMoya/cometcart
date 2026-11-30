@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { PageIntro } from "@/components/PageIntro";
 import { ProductCard } from "@/components/ProductCard";
 import { RequestItemForm } from "@/components/RequestItemForm";
@@ -10,6 +11,7 @@ import { formatRand } from "@/lib/format";
 import { searchProducts, type PriceRange } from "@/lib/search";
 import { parseSort, sortProducts, SORTS, type Sort } from "@/lib/sort";
 import { getMyRegistries } from "@/lib/registry";
+import { pastedLink } from "@/lib/pasted-link";
 import { getSavedIds } from "@/lib/wishlist";
 import type { Metadata } from "next";
 
@@ -92,6 +94,9 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
     max: amount(params.max),
     sort: parseSort(params.sort),
   };
+  // A shop link pasted into any search box opens "Add a product" with it filled in.
+  const link = pastedLink(f.q);
+  if (link) redirect(`/add?link=${encodeURIComponent(link)}`);
 
   const [catalogue, savedIds, myRegistries] = await Promise.all([getCatalogue(), getSavedIds(), getMyRegistries()]);
   // Signed-in people get "Add to registry" on each card (savedIds is undefined when signed out).

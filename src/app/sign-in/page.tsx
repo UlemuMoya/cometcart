@@ -42,7 +42,7 @@ async function SignIn({ searchParams }: Pick<PageProps<"/sign-in">, "searchParam
           in, or sign up again for a fresh link.
         </p>
       )}
-      {typeof next === "string" && next !== "/wishlist" && (
+      {typeof next === "string" && next !== "/wishlist" && !next.startsWith("/add") && (
         <p className="mb-4 max-w-[460px] text-mute">Sign in to save to your wishlist. You’ll come straight back.</p>
       )}
       <SignInForm next={typeof next === "string" ? next : undefined} />
