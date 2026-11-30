@@ -34,7 +34,12 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
     <article className="lift @container relative flex h-full flex-col overflow-hidden rounded-[4px] border border-edge bg-card">
       {(badge || save) && (
         <span className="absolute left-2 top-2 z-10 flex flex-col items-start gap-1">
-          {badge && <span className="rounded-[3px] btn-grad px-2 py-[3px] text-xs text-white">{badge}</span>}
+          {/* On narrow cards with a saving, the saving badge alone, so the two don't pile up. */}
+          {badge && (
+            <span className={`rounded-[3px] btn-grad px-2 py-[3px] text-xs text-white ${save ? "@max-[215px]:hidden" : ""}`}>
+              {badge}
+            </span>
+          )}
           {save && (
             <span className="rounded-full bg-warm px-2 py-[3px] text-xs font-bold text-[#04211b]">
               Save up to {formatRand(save)}

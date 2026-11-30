@@ -22,7 +22,7 @@ export function GroupTabs({ label, tabs }: { label: string; tabs: { name: string
 
   return (
     <>
-      <div role="tablist" aria-label={label} className="mb-3.5 flex flex-wrap gap-2">
+      <div role="tablist" aria-label={label} className="-mx-4 mb-3.5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:gap-2 md:px-0">
         {tabs.map((t, i) => (
           <button
             key={t.name}
@@ -37,7 +37,7 @@ export function GroupTabs({ label, tabs }: { label: string; tabs: { name: string
             tabIndex={i === current ? 0 : -1}
             onClick={() => setCurrent(i)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`rounded-[3px] border px-3.5 py-[7px] text-sm ${
+            className={`flex-none whitespace-nowrap rounded-[3px] border px-3 py-[7px] text-sm md:px-3.5 ${
               i === current ? "btn-grad border-transparent" : "border-line bg-card hover:border-mute"
             }`}
           >
