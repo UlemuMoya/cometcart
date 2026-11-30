@@ -72,9 +72,9 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
     category: "Appliances",
     image: "https://images.pexels.com/photos/12689255/pexels-photo-12689255.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "White kitchen counter with a blender by the window",
-    focus: "85% 45%",
+    focus: "72% 45%",
     zoom: 1.6,
-    zoomFrom: "88% 40%",
+    zoomFrom: "74% 42%",
   },
 ];
 
