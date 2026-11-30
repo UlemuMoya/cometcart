@@ -265,14 +265,17 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
               🙋 Can’t find it? Request an item
             </Link>
           </p>
-          <p className="mb-[18px] text-sm text-mute">
-            Try
-            {EXAMPLES.map((ex) => (
-              <Link key={ex} href={href({ q: ex, cat: null, min: null, max: null, sort: f.sort })} className="px-1.5 text-acc underline">
-                {ex}
-              </Link>
-            ))}
-          </p>
+          {/* Example searches, only until someone has searched. */}
+          {!f.q && (
+            <p className="mb-[18px] text-sm text-mute">
+              Try
+              {EXAMPLES.map((ex) => (
+                <Link key={ex} href={href({ q: ex, cat: null, min: null, max: null, sort: f.sort })} className="px-1.5 text-acc underline">
+                  {ex}
+                </Link>
+              ))}
+            </p>
+          )}
 
           {results.length ? (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
@@ -303,15 +306,6 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
                 </>
               )}
             </>
-          )}
-          {results.length > 0 && (
-            <p className="mt-6 text-sm text-mute">
-              Not what you’re after?{" "}
-              <Link href={`/request${f.q ? `?what=${encodeURIComponent(f.q)}` : ""}`} className="text-acc underline">
-                Request an item
-              </Link>{" "}
-              and we’ll add it, compared at 3 shops.
-            </p>
           )}
         </div>
       </div>

@@ -8,9 +8,7 @@ import { Suspense } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { SearchBar } from "@/components/SearchBar";
 import { HOME_INSPIRATION, INSPIRATION } from "@/data/inspiration";
-import { getCatalogue, getMyFinds, getProducts, getTrending } from "@/lib/catalogue";
-import type { Product } from "@/lib/types";
-import { getMyRegistries } from "@/lib/registry";
+import { getCatalogue, getTrending } from "@/lib/catalogue";
 import { getMyWishlist } from "@/lib/wishlist";
 import type { Metadata } from "next";
 
@@ -67,32 +65,9 @@ export default function Home(props: PageProps<"/">) {
         <Finds />
       </Suspense>
 
-      {/* Item requests, easy to find: shoppers tell us what's missing and the daily update adds it. */}
-      <section
-        aria-labelledby="request-title"
-        className="mt-10 grid gap-3 rounded-[6px] border border-edge bg-card p-5 sm:grid-cols-[1fr_auto] sm:items-center"
-      >
-        <div>
-          <h2 id="request-title" className="font-display text-[28px] font-semibold leading-tight">
-            Looking for something we don’t have yet?
-          </h2>
-          <p className="mt-1 text-soft">
-            Tell us what you want. We’ll find it at 3 shops, add it to Discover, usually within a day, and you can follow your request.
-          </p>
-        </div>
-        <Link href="/request" className="btn-grad w-fit rounded-[3px] px-[18px] py-3 font-semibold text-white">
-          🙋 Request an item
-        </Link>
-      </section>
-
       <h2 className="sec-title">Shop by budget</h2>
       <p className="mb-3 text-[15px] text-mute">Tap a category to pick a price range.</p>
       <CategoryFlipTiles />
-
-      <h2 className="sec-title">Your collections</h2>
-      <Suspense fallback={<p className="text-mute">Loading…</p>}>
-        <Collections />
-      </Suspense>
     </>
   );
 }
@@ -234,80 +209,5 @@ async function Finds() {
         </Link>
       </p>
     </>
-  );
-}
-
-function Thumbs({ products }: { products: Product[] }) {
-  return (
-    <span className="flex gap-1.5" aria-hidden="true">
-      {products.slice(0, 5).map((p) =>
-        p.image ? (
-          <Image key={p.id} src={p.image} unoptimized={!isOwnPhoto(p.image)} alt="" width={40} height={40} className="h-10 w-10 rounded-[3px] object-cover" />
-        ) : (
-          <span key={p.id} className="grid h-10 w-10 place-items-center rounded-[3px] ph-grad">
-            <CategoryTile category={p.category} size="small" />
-          </span>
-        ),
-      )}
-    </span>
-  );
-}
-
-const openClass = "rounded-[3px] border border-line px-[18px] py-3 font-semibold hover:border-mute";
-const boxClass = "flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-line bg-card p-4";
-
-async function Collections() {
-  const wishlist = await getMyWishlist();
-  if (wishlist === undefined)
-    return (
-      <div className={boxClass}>
-        <div>
-          <strong>My wishlist</strong>
-          <div className="text-sm text-mute">Sign in to save products and share your list.</div>
-        </div>
-        <Link href="/sign-in?next=/" className={openClass}>
-          Sign in
-        </Link>
-      </div>
-    );
-
-  // Same as the Wishlist page: products added from shop links, then ones saved from Discover.
-  const [saved, finds, registries] = await Promise.all([
-    getProducts(wishlist?.productIds ?? []),
-    getMyFinds(),
-    getMyRegistries(),
-  ]);
-  const items = [...finds, ...saved.filter((p) => p.listed)];
-  return (
-    <div className="grid gap-2.5">
-      <div className={boxClass}>
-        <div>
-          <strong>{wishlist?.name ?? "My wishlist"}</strong>
-          <div className="text-sm text-mute">{items.length} saved</div>
-        </div>
-        {items.length ? (
-          <Thumbs products={items} />
-        ) : (
-          <span className="text-[15px] text-mute">Save something and it appears here</span>
-        )}
-        <Link href="/wishlist" className={openClass}>
-          Open<span className="sr-only"> your wishlist</span>
-        </Link>
-      </div>
-      <div className={boxClass}>
-        <div>
-          <strong>🎁 Gift registries</strong>
-          <div className="text-sm text-mute">
-            {registries.length
-              ? registries.map((r) => r.name).slice(0, 2).join(", ") + (registries.length > 2 ? ` and ${registries.length - 2} more` : "")
-              : "For a wedding, baby, birthday or new home"}
-          </div>
-        </div>
-        <Link href="/registry" className={openClass}>
-          {registries.length ? "Open" : "Create one"}
-          <span className="sr-only"> gift registries</span>
-        </Link>
-      </div>
-    </div>
   );
 }
