@@ -1,8 +1,4 @@
-import Image from "next/image";
 import { CategoryFlipTiles } from "@/components/CategoryFlipTiles";
-import { CategoryTile, washAt } from "@/components/CategoryIcon";
-import { formatRand, shopLabel } from "@/lib/format";
-import { isOwnPhoto } from "@/lib/photos";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProductCard } from "@/components/ProductCard";
@@ -10,6 +6,8 @@ import { SearchBar } from "@/components/SearchBar";
 import { getCatalogue, getTrending } from "@/lib/catalogue";
 import { getMyWishlist } from "@/lib/wishlist";
 import type { Metadata } from "next";
+import { addedWithin, badgeSaving, saving } from "@/lib/sort";
+import type { Product } from "@/lib/types";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -41,76 +39,17 @@ export default function Home(props: PageProps<"/">) {
       <Suspense
         fallback={
           <>
-            <h2 className="sec-title">Biggest savings today</h2>
-            <div className="h-[230px] animate-pulse rounded-[10px] bg-card motion-reduce:animate-none" />
+            <h2 className="sec-title">Top picks today</h2>
+            <div className="h-[300px] animate-pulse rounded-[10px] bg-card motion-reduce:animate-none" />
           </>
         }
       >
-        <Savings />
-      </Suspense>
-
-
-      <Suspense
-        fallback={
-          <>
-            <h2 className="sec-title">Trending and new</h2>
-            <p className="text-mute">Loading…</p>
-          </>
-        }
-      >
-        <Finds />
+        <TopPicks />
       </Suspense>
 
       <h2 className="sec-title">Shop by category</h2>
       <p className="mb-3 text-[15px] text-mute">Tap a category to pick a price range, or see all of it.</p>
       <CategoryFlipTiles />
-    </>
-  );
-}
-
-/**
- * Products where shopping around saves the most: the gap between the dearest and cheapest shop.
- * Only identical products (not "similar items"), so the saving is real.
- */
-async function Savings() {
-  const catalogue = await getCatalogue();
-  const deals = catalogue
-    .filter((p) => p.offers.length > 1 && !p.similarItems)
-    .map((p) => ({ p, best: p.offers[0], save: p.offers.at(-1)!.priceZar - p.offers[0].priceZar }))
-    .filter((d) => d.save >= 20)
-    .sort((x, y) => y.save - x.save)
-    .slice(0, 8);
-  if (!deals.length) return null;
-  return (
-    <>
-      <h2 className="sec-title">Biggest savings today</h2>
-      <p className="-mt-2 mb-3 text-sm text-mute">Where comparing shops saves you the most.</p>
-      <ul className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
-        {deals.map(({ p, best, save }, i) => (
-          <li key={p.id} className="w-[180px] flex-none">
-            <Link
-              href={p.href ?? "/discover"}
-              className="lift flex h-full flex-col overflow-hidden rounded-[10px] border border-line bg-card"
-            >
-              <span className="relative block h-[104px]" style={{ background: washAt(i) }}>
-                {p.image ? (
-                  <Image src={p.image} unoptimized={!isOwnPhoto(p.image)} alt="" fill sizes="180px" className="object-cover" />
-                ) : (
-                  <CategoryTile category={p.category} />
-                )}
-                <span className="absolute left-2 top-2 rounded-full bg-warm px-2 py-[3px] text-xs font-bold text-[#04211b]">
-                  Save up to {formatRand(save)}
-                </span>
-              </span>
-              <span className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
-                <span className="line-clamp-2 min-h-[2.6em] text-sm font-medium">{p.name}</span>
-                <span className="mt-1 text-lg font-bold">{formatRand(best.priceZar)}</span>
-                <span className="text-xs text-mute">at {shopLabel(best.shop).name} · checked {best.checkedOn}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </>
   );
 }
@@ -125,34 +64,39 @@ async function AccountDeleted({ searchParams }: Pick<PageProps<"/">, "searchPara
   );
 }
 
+const NEW_DAYS = 7;
+
 /**
- * Trending products first (once at least 3 have saves or clicks), then the newest in Discover,
- * marked "New", so products nobody has clicked yet still appear. Up to 8 in all.
+ * One row instead of two: where comparing shops saves the most, plus what's trending.
+ * Biggest saving first (identical products only, so the saving is real), each card labelled
+ * "Trending" (most saved and visited in the last 30 days) or "New" (added this week).
+ * A young catalogue with no savings or trends yet shows the newest products instead.
  */
-async function Finds() {
+async function TopPicks() {
   const [catalogue, wishlist] = await Promise.all([getCatalogue(), getMyWishlist()]);
   const found = await getTrending(catalogue);
-  const trending = found.length >= 3 ? found.slice(0, 8) : [];
-  const fresh = catalogue.filter((p) => !trending.includes(p)).slice(0, 8 - trending.length);
-  if (!trending.length && !fresh.length) return null;
+  const trending = new Set(found.length >= 3 ? found.slice(0, 8) : []);
+  const deals = catalogue.filter((p) => badgeSaving(p) != null);
+  const picks = [...new Set([...deals, ...trending])].sort((a, b) => saving(b) - saving(a)).slice(0, 8);
+  const shown = picks.length ? picks : catalogue.slice(0, 8);
+  if (!shown.length) return null;
+
+  const label = (p: Product) => (trending.has(p) ? "Trending" : addedWithin(p, NEW_DAYS) ? "New" : undefined);
   const saved = new Set(wishlist?.productIds ?? []);
-  const card = (p: (typeof catalogue)[number], i: number, badge?: string) => (
-    <div key={p.id} className="w-[230px] flex-none">
-      <ProductCard index={i} product={p} badge={badge} saved={wishlist === undefined ? false : saved.has(p.id)} />
-    </div>
-  );
 
   return (
     <>
-      <h2 className="sec-title">{trending.length ? "Trending and new" : "New in Discover"}</h2>
+      <h2 className="sec-title">Top picks today</h2>
+      <p className="-mt-2 mb-3 text-sm text-mute">Biggest savings first, plus what shoppers are saving and visiting.</p>
       <div className="flex gap-3.5 overflow-x-auto pb-2 [scrollbar-width:thin]">
-        {trending.map((p, i) => card(p, i, "Trending"))}
-        {fresh.map((p, i) => card(p, trending.length + i, trending.length ? "New" : undefined))}
+        {shown.map((p, i) => (
+          <div key={p.id} className="w-[230px] flex-none">
+            <ProductCard index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
+          </div>
+        ))}
       </div>
       <p className="mt-1.5 text-[13px] text-mute">
-        {trending.length
-          ? "Trending: most saved and visited in the last 30 days. New: just added to Discover."
-          : "The latest products added to Discover."}{" "}
+        Trending: most saved and visited in the last 30 days. New: added this week.{" "}
         <Link href="/discover" className="text-acc underline">
           See everything
         </Link>

@@ -43,3 +43,8 @@ export function sortProducts(products: Product[], sort: Sort): Product[] {
     return byPrice.sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
   return byPrice;
 }
+
+/** Whether a product was added to Cometcart in the last `days` days. */
+export function addedWithin(p: Product, days: number): boolean {
+  return !!p.createdAt && Date.now() - new Date(p.createdAt).getTime() < days * 864e5;
+}
