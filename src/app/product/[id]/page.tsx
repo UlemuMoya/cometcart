@@ -6,7 +6,10 @@ import { isOwnPhoto } from "@/lib/photos";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getProduct } from "@/lib/catalogue";
+import { getCatalogue, getProduct } from "@/lib/catalogue";
+import { ProductCard } from "@/components/ProductCard";
+import { groupOf } from "@/lib/categories";
+import type { Product as ProductType } from "@/lib/types";
 import { ChangePhotoForm } from "@/components/ChangePhotoForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { RemoveFindButton } from "@/components/RemoveFindButton";
@@ -116,6 +119,7 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
     : null;
 
   return (
+    <>
     <article className="mt-[26px] grid gap-6 md:grid-cols-[minmax(0,420px)_1fr]">
       {structuredData && (
         <script
@@ -382,5 +386,44 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
         </>
       )}
     </article>
+    {/* Full width under the product, so cards have room on computers too. */}
+    <RelatedProducts product={product} savedIds={savedIds ?? undefined} />
+    </>
+  );
+}
+
+const RELATED = 4;
+
+/**
+ * "You might also like": up to 4 Discover products, first from the same category, then topped
+ * up from the same group (Fashion, Home, Beauty or Tech), closest in price first. Never the
+ * product being viewed, never anyone's private products. No section when nothing is related.
+ */
+async function RelatedProducts({ product, savedIds }: { product: ProductType; savedIds?: Set<string> }) {
+  const catalogue = await getCatalogue();
+  const price = (p: ProductType) => Math.min(...p.offers.map((o) => o.priceZar));
+  const target = price(product);
+  const byPrice = (a: ProductType, b: ProductType) => Math.abs(price(a) - target) - Math.abs(price(b) - target);
+  const others = catalogue.filter((p) => p.id !== product.id);
+  const group = groupOf(product.category);
+  const sameCategory = others.filter((p) => p.category === product.category).sort(byPrice);
+  const sameGroup = others
+    .filter((p) => p.category !== product.category && group && groupOf(p.category) === group)
+    .sort(byPrice);
+  const related = [...sameCategory, ...sameGroup].slice(0, RELATED);
+  if (!related.length) return null;
+
+  return (
+    <section aria-labelledby="related-title">
+      <h2 id="related-title" className="sec-title !text-2xl">
+        You might also like
+      </h2>
+      {/* Phones: two across, going down. Wider screens: one row of up to 4. */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {related.map((p, i) => (
+          <ProductCard key={p.id} index={i} product={p} saved={savedIds?.has(p.id) ?? false} />
+        ))}
+      </div>
+    </section>
   );
 }

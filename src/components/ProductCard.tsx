@@ -31,7 +31,7 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
   const save = badgeSaving(product);
 
   return (
-    <article className="lift relative flex h-full flex-col overflow-hidden rounded-[4px] border border-edge bg-card">
+    <article className="lift @container relative flex h-full flex-col overflow-hidden rounded-[4px] border border-edge bg-card">
       {(badge || save) && (
         <span className="absolute left-2 top-2 z-10 flex flex-col items-start gap-1">
           {badge && <span className="rounded-[3px] btn-grad px-2 py-[3px] text-xs text-white">{badge}</span>}
@@ -56,15 +56,19 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
           <CategoryTile category={product.category} />
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1 px-3.5 pb-3.5 pt-3">
+      <div className="flex flex-1 flex-col gap-1 px-3.5 pb-3.5 pt-3 @max-[215px]:px-2.5 @max-[215px]:pb-2.5">
         <h3 className="min-h-[2.6em] font-semibold">{product.name}</h3>
         <span className="text-sm text-mute">
           {product.category} · {shops} shop{shops > 1 ? "s" : ""}
         </span>
-        {/* Lowest to highest across shops, so the comparison shows at a glance. */}
-        <span className="text-[19px] font-bold">
+        {/* Lowest to highest across shops, so the comparison shows at a glance. On narrow cards
+            (two across on a phone) just "from" the lowest, so the price stays on one line. */}
+        <span className="text-[19px] font-bold @max-[215px]:text-[17px]">
+          {highest > best.priceZar && <span className="hidden font-semibold text-mute @max-[215px]:inline">from </span>}
           {formatRand(best.priceZar)}
-          {highest > best.priceZar && <span className="font-semibold text-mute"> – {formatRand(highest)}</span>}
+          {highest > best.priceZar && (
+            <span className="font-semibold text-mute @max-[215px]:hidden"> – {formatRand(highest)}</span>
+          )}
         </span>
         <span className="text-xs text-mute">
           {priceNote(product.offers, product.similarItems)}
@@ -72,7 +76,7 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
           {best.checkedOn}
           {isStale(best.checkedAt) && <span className="text-warn"> · may have changed</span>}
         </span>
-        <div className="mt-auto flex flex-wrap gap-2 pt-2">
+        <div className="mt-auto flex flex-wrap gap-2 pt-2 @max-[215px]:flex-col">
           <Link
             href={product.href ?? "/discover"}
             className="flex-1 rounded-[3px] border border-line p-2 text-center hover:border-mute"

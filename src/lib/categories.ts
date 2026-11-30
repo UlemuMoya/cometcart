@@ -41,3 +41,18 @@ export const CATEGORY_WORDS: Record<(typeof CATEGORIES)[number], string[]> = {
   Watches: ["watch", "smartwatch", "wearable", "fitness"],
   Appliances: ["appliance", "appliances", "air fryer", "blender", "kettle", "toaster", "vacuum", "coffee", "microwave"],
 };
+
+/** The four groups shoppers think in, for Top picks tabs and "You might also like". */
+export const CATEGORY_GROUPS = [
+  { name: "Fashion", categories: ["Tops", "Pants", "Shoes", "Bags"] },
+  { name: "Home", categories: ["Furniture", "Bedding", "Lighting", "Kitchen", "Appliances"] },
+  { name: "Beauty", categories: ["Makeup", "Skincare", "Fragrance"] },
+  { name: "Tech", categories: ["Headphones", "Speakers", "Laptops", "TVs", "Watches"] },
+] as const satisfies readonly { name: string; categories: readonly (typeof CATEGORIES)[number][] }[];
+
+export type CategoryGroup = (typeof CATEGORY_GROUPS)[number]["name"];
+
+/** The group a category belongs to. */
+export function groupOf(category: string): CategoryGroup | undefined {
+  return CATEGORY_GROUPS.find((g) => (g.categories as readonly string[]).includes(category))?.name;
+}

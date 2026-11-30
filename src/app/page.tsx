@@ -1,7 +1,9 @@
 import { CategoryFlipTiles } from "@/components/CategoryFlipTiles";
 import Link from "next/link";
 import { Suspense } from "react";
+import { GroupTabs } from "@/components/GroupTabs";
 import { ProductCard } from "@/components/ProductCard";
+import { CATEGORY_GROUPS } from "@/lib/categories";
 import { SearchBar } from "@/components/SearchBar";
 import { getCatalogue, getTrending } from "@/lib/catalogue";
 import { getMyWishlist } from "@/lib/wishlist";
@@ -100,37 +102,48 @@ const NEW_DAYS = 7;
 const PICKS = 4;
 
 /**
- * One row instead of two: where comparing shops saves the most, plus what's trending.
- * Biggest saving first (identical products only, so the saving is real), each card labelled
- * "Trending" (most saved and visited in the last 30 days) or "New" (added this week).
- * A young catalogue with no savings or trends yet shows the newest products instead.
+ * The best few products, with tabs for All, Fashion, Home, Beauty and Tech. In each tab:
+ * biggest saving first (identical products only, so the saving is real), then what's trending,
+ * topped up with the newest. Cards are labelled "Trending" (most saved and visited in the last
+ * 30 days) or "New" (added this week). A group with no products gets no tab.
  */
 async function TopPicks() {
   const [catalogue, wishlist] = await Promise.all([getCatalogue(), getMyWishlist()]);
+  if (!catalogue.length) return null;
   const found = await getTrending(catalogue);
-  const trending = new Set(found.length >= 3 ? found.slice(0, 8) : []);
-  const deals = catalogue.filter((p) => badgeSaving(p) != null);
-  const picks = [...new Set([...deals, ...trending])].sort((a, b) => saving(b) - saving(a)).slice(0, PICKS);
-  const shown = picks.length ? picks : catalogue.slice(0, PICKS);
-  if (!shown.length) return null;
-
-  const label = (p: Product) => (trending.has(p) ? "Trending" : addedWithin(p, NEW_DAYS) ? "New" : undefined);
+  const trending = new Set(found.length >= 3 ? found : []);
   const saved = new Set(wishlist?.productIds ?? []);
+  const label = (p: Product) => (trending.has(p) ? "Trending" : addedWithin(p, NEW_DAYS) ? "New" : undefined);
+
+  const pick = (list: Product[]) => {
+    const best = list
+      .filter((p) => badgeSaving(p) != null || trending.has(p))
+      .sort((a, b) => saving(b) - saving(a));
+    // catalogue is newest first, so the top-up is the newest products.
+    return [...new Set([...best, ...list])].slice(0, PICKS);
+  };
+  const grid = (list: Product[]) => (
+    // Phones: two across, going down. Wider screens: one row of 4.
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {list.map((p, i) => (
+        <ProductCard key={p.id} index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
+      ))}
+    </div>
+  );
+  const tabs = [
+    { name: "All", content: grid(pick(catalogue)) },
+    ...CATEGORY_GROUPS.map((g) => {
+      const inGroup = catalogue.filter((p) => (g.categories as readonly string[]).includes(p.category));
+      return inGroup.length ? { name: g.name, content: grid(pick(inGroup)) } : null;
+    }).filter((t) => t !== null),
+  ];
 
   return (
     <>
       <h2 className="sec-title">Top picks today</h2>
       <p className="-mt-2 mb-3 text-sm text-mute">Biggest savings first, plus what shoppers are saving and visiting.</p>
-      {/* Phones: swipe sideways through full-width cards (2 across is too cramped for prices).
-          Wider screens: a tidy row of 4, no scrolling. */}
-      <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
-        {shown.map((p, i) => (
-          <div key={p.id} className="w-[230px] flex-none md:w-auto">
-            <ProductCard index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
-          </div>
-        ))}
-      </div>
-      <p className="mt-1.5 text-[13px] text-mute">
+      <GroupTabs label="Top picks by group" tabs={tabs} />
+      <p className="mt-2.5 text-[13px] text-mute">
         Trending: most saved and visited in the last 30 days. New: added this week.{" "}
         <Link href="/discover" className="text-acc underline">
           See everything
