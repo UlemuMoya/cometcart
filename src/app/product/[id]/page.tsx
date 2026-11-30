@@ -291,7 +291,8 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
           )}
         </p>
 
-        {user && elsewhere.length > 0 && (
+        {/* Owner only: finding a product at more shops, then adding that shop's price. */}
+        {(owner || canList) && elsewhere.length > 0 && (
           <>
             <h2 className="sec-title !mt-8 !text-2xl">Check other shops</h2>
             <p className="mb-3 text-sm text-mute">
