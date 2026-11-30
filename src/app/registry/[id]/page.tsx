@@ -70,15 +70,15 @@ async function Registry({ params }: Pick<PageProps<"/registry/[id]">, "params">)
       <h2 className="sec-title !mt-6 !text-2xl">Gifts</h2>
       <p className="mb-3 text-sm text-mute">
         {registry.giftCount} gift{registry.giftCount === 1 ? "" : "s"} · {registry.takenCount} taken by guests
-        {registry.surprise ? " (surprise mode: you can’t see which)" : ""}. To add gifts, open any product in{" "}
-        <Link href="/discover" className="text-acc underline">
-          Discover
-        </Link>{" "}
-        or in your{" "}
+        {registry.surprise ? " (surprise mode: you can’t see which)" : ""}. To add gifts, use <strong>🎁 Add to registry</strong> on your{" "}
         <Link href="/wishlist" className="text-acc underline">
           wishlist
-        </Link>{" "}
-        and use <strong>🎁 Add to registry</strong>.
+        </Link>
+        , or under “Share or gift” on any product page in{" "}
+        <Link href="/discover" className="text-acc underline">
+          Discover
+        </Link>
+        .
       </p>
       {gifts.length === 0 ? (
         <p className="mb-6 text-mute">No gifts yet.</p>

@@ -25,7 +25,7 @@ export default function WishlistPage() {
     <section>
       <PageIntro
         title="Your wishlist"
-        intro="Products from any shop, in one place: ones you’ve saved from Discover and ones you’ve added from shop links."
+        intro="Everything you’ve saved, in one place and ready to share. Planning a celebration? Turn it into a gift registry."
       />
       <Suspense fallback={<p className="text-mute">Loading your wishlist…</p>}>
         <MyWishlist />

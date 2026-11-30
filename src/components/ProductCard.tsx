@@ -16,7 +16,7 @@ type Props = {
   saved: boolean;
   /** Position in its row or grid, so colours follow the site-wide order. */
   index?: number;
-  /** The visitor's gift registries; when given, the card offers "Add to registry". */
+  /** The visitor's gift registries; when given (on the Wishlist page), the card offers "Add to registry". */
   registries?: { id: string; name: string }[];
 };
 
@@ -27,7 +27,7 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
   // Added by the visitor from a shop link: it lives only in their wishlist.
   const ownFind = product.listed === false;
   badge ??= ownFind ? "Only you can see this" : undefined;
-  // Same rule and look as the home page's "Biggest savings today": identical products only.
+  // Only for identical products at different shops, so the saving is real.
   const save = badgeSaving(product);
 
   return (

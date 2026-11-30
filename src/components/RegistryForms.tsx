@@ -136,7 +136,7 @@ export function AddToRegistryForm({ productId, registries }: { productId: string
 }
 
 /**
- * On a product card (Discover, wishlist): a small "Add to registry" menu listing your registries.
+ * On a product card in the wishlist: a small "Add to registry" menu listing your registries.
  * One tap adds it; with no registries yet it links to making one.
  */
 export function CardRegistryMenu({ productId, registries }: { productId: string; registries: { id: string; name: string }[] }) {

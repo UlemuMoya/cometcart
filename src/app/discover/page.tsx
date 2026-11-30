@@ -241,7 +241,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
             <>
               <p className="px-2 pb-6 pt-4 text-mute">
                 {catalogue.length === 0
-                  ? "No products yet. Be the first to add one you’ve found."
+                  ? "No products yet. Request an item below and we’ll add it."
                   : `No match for ${what || "that"}${category ? ` in ${category}` : ""} yet. Cometcart is new and growing. Try another word or price range, or request it below and we’ll add it.`}
               </p>
               {/* Ask for it: the daily update finds it at 3 shops and adds it. */}

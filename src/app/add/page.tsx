@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Add a product",
-  description: "Paste a product link from any shop to compare its price or save it to your wishlist.",
+  description: "Add a product to Discover from a shop’s link, or add another shop’s price to a comparison.",
   robots: { index: false, follow: true },
 };
 

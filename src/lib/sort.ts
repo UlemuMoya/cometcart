@@ -18,7 +18,7 @@ const cheapest = (p: Product) => Math.min(...p.offers.map((o) => o.priceZar));
 /**
  * How much a shopper saves by buying at the cheapest shop instead of the dearest.
  * Only counted when every shop sells the identical product (the same rule as the home
- * page's "Biggest savings today"), so a gap between similar items never counts as a saving.
+ * page's "Top picks today"), so a gap between similar items never counts as a saving.
  */
 export function saving(p: Product): number {
   if (p.similarItems || p.offers.length < 2) return 0;
@@ -26,7 +26,7 @@ export function saving(p: Product): number {
   return Math.max(...prices) - Math.min(...prices);
 }
 
-/** Savings smaller than this aren't badged, as on the home page's "Biggest savings today". */
+/** Savings smaller than this aren't badged, so small gaps don't clutter the cards. */
 export const MIN_SAVING = 20;
 
 /** The saving to badge on a card, or null when there's no real saving worth showing. */
