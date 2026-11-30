@@ -97,16 +97,15 @@ async function AccountDeleted({ searchParams }: Pick<PageProps<"/">, "searchPara
 }
 
 const NEW_DAYS = 7;
-/** Just the top few, to keep the home page clean; Discover has the rest. */
+/** Only the best one per group is shown; a few are worked out so the order is right. */
 const PICKS = 4;
 
 /**
- * The best few products in each group (Fashion, Home, Beauty, Tech), each with a See all link.
- * In each group:
+ * One top pick from each group (Fashion, Home, Beauty, Tech), each with a See all link.
+ * The pick is:
  * biggest saving first (identical products only, so the saving is real), then what's trending,
  * topped up with the newest. Cards are labelled "Trending" (most saved and visited in the last
- * 30 days) or "New" (added this week). Phones show 2 per group to keep the page short.
- * A group with no products is left out.
+ * 30 days) or "New" (added this week). A group with no products is left out.
  */
 async function TopPicks() {
   const [catalogue, wishlist] = await Promise.all([getCatalogue(), getMyWishlist()]);
@@ -123,38 +122,33 @@ async function TopPicks() {
     // catalogue is newest first, so the top-up is the newest products.
     return [...new Set([...best, ...list])].slice(0, PICKS);
   };
-  const sections = CATEGORY_GROUPS.map((g) => ({
-    name: g.name,
-    picks: pick(catalogue.filter((p) => (g.categories as readonly string[]).includes(p.category))),
-  })).filter((g) => g.picks.length);
+  // One pick per group: the best Fashion, Home, Beauty and Tech product.
+  const picks = CATEGORY_GROUPS.map((g) => ({
+    group: g.name,
+    product: pick(catalogue.filter((p) => (g.categories as readonly string[]).includes(p.category)))[0],
+  })).filter((g) => g.product);
 
   return (
     <>
       <h2 className="sec-title">Top picks today</h2>
-      <p className="-mt-2 mb-1 text-sm text-mute">
-        Biggest savings first in each group, plus what shoppers are saving and visiting.
-      </p>
-      {sections.map((g) => (
-        <section key={g.name} aria-labelledby={`picks-${g.name}`} className="mt-6">
-          <div className="mb-2.5 flex items-baseline justify-between gap-3">
-            <h3 id={`picks-${g.name}`} className="font-display text-[26px] font-semibold leading-tight">
-              {g.name}
-            </h3>
-            <Link href={`/discover?group=${g.name}`} className="text-sm font-semibold text-acc underline">
-              See all<span className="sr-only"> {g.name}</span>
-            </Link>
-          </div>
-          {/* Phones: two cards side by side. Wider screens: a row of up to 4. */}
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {g.picks.map((p, i) => (
-              <div key={p.id} className={i >= 2 ? "max-md:hidden" : undefined}>
-                <ProductCard index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p className="mt-4 text-[13px] text-mute">Trending: most saved and visited in the last 30 days. New: added this week.</p>
+      <p className="-mt-2 mb-3 text-sm text-mute">The best find in each group: biggest savings first, plus what shoppers love.</p>
+      {/* Phones: two side by side. Wider screens: one row of 4. */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {picks.map(({ group, product }, i) => (
+          <section key={group} aria-labelledby={`pick-${group}`} className="flex flex-col">
+            <div className="mb-1.5 flex items-baseline justify-between gap-2 px-0.5">
+              <h3 id={`pick-${group}`} className="font-display text-[22px] font-semibold leading-tight">
+                {group}
+              </h3>
+              <Link href={`/discover?group=${group}`} className="text-[13px] font-semibold text-acc underline">
+                See all<span className="sr-only"> {group}</span>
+              </Link>
+            </div>
+            <ProductCard index={i} product={product} badge={label(product)} saved={wishlist === undefined ? false : saved.has(product.id)} />
+          </section>
+        ))}
+      </div>
+      <p className="mt-3 text-[13px] text-mute">Trending: most saved and visited in the last 30 days. New: added this week.</p>
     </>
   );
 }
