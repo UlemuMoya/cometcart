@@ -1,4 +1,5 @@
-// Hand-picked inspiration tiles for the home screen, one per category.
+// Category photos for the home page's "Shop by category" tiles, one per category.
+// Style: clean, aesthetic and neutral (light backgrounds, soft light, no brand logos).
 // Photos are from Pexels, chosen for plain, neutral backgrounds; see public/images/LICENCES.md.
 // Most are saved in public/images; the newer ones are served from Pexels' own image server.
 // `focus` is the part of the photo to keep in view when the tile crops it (CSS object-position).
@@ -7,14 +8,24 @@ import type { Category } from "@/lib/types";
 
 // `zoom` (optional) enlarges the photo inside its tile, for photos where the subject is small; `zoomFrom` is the point it grows from.
 export const INSPIRATION: { category: Category; image: string; alt: string; focus?: string; zoom?: number; zoomFrom?: string }[] = [
-  { category: "Tops", image: "/images/top.jpg", alt: "Plain white crew-neck T-shirt" },
+  {
+    category: "Tops",
+    image: "https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Plain white T-shirt on a hanger against a white wall",
+    focus: "50% 35%",
+  },
   {
     category: "Pants",
     image: "https://images.pexels.com/photos/7880056/pexels-photo-7880056.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "White wide-leg trousers against a white wall",
     focus: "50% 35%",
   },
-  { category: "Shoes", image: "/images/sneakers.jpg", alt: "Cream leather sneakers", focus: "50% 10%" },
+  {
+    category: "Shoes",
+    image: "https://images.pexels.com/photos/38858587/pexels-photo-38858587.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Cream strappy sandals on soft grey linen",
+    focus: "50% 50%",
+  },
   {
     category: "Bags",
     image: "https://images.pexels.com/photos/8335273/pexels-photo-8335273.jpeg?auto=compress&cs=tinysrgb&w=2400",
@@ -24,44 +35,65 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
     zoomFrom: "60% 100%",
   },
   { category: "Furniture", image: "/images/armchair.jpg", alt: "Wooden armchair with grey cushions" },
-  { category: "Bedding", image: "/images/bedding.jpg", alt: "White bed linen" },
+  {
+    category: "Bedding",
+    image: "https://images.pexels.com/photos/12277123/pexels-photo-12277123.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "White bed linen and pillows in a bright bedroom",
+    focus: "45% 50%",
+  },
   { category: "Lighting", image: "/images/lamp.jpg", alt: "White table lamp, switched on", focus: "50% 35%" },
-  { category: "Kitchen", image: "/images/dinnerware.jpg", alt: "Cream ceramic tableware", focus: "70% 55%" },
+  {
+    category: "Kitchen",
+    image: "https://images.pexels.com/photos/11065504/pexels-photo-11065504.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "White ceramic plate, bowls and mug on white",
+    focus: "50% 50%",
+  },
   { category: "Makeup", image: "/images/makeup.jpg", alt: "Makeup laid out on a cream background" },
-  { category: "Skincare", image: "/images/skincare.jpg", alt: "Plain skincare tubes on linen" },
+  {
+    category: "Skincare",
+    image: "https://images.pexels.com/photos/8101513/pexels-photo-8101513.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Plain skincare bottles on neutral linen in soft sunlight",
+    focus: "45% 50%",
+  },
   { category: "Fragrance", image: "/images/perfume.jpg", alt: "Glass perfume bottle", focus: "50% 60%" },
   {
     category: "Headphones",
     image: "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "White wireless headphones on a white background",
   },
-  { category: "Laptops", image: "/images/laptop.jpg", alt: "Laptop on a white desk", focus: "50% 65%" },
+  {
+    category: "Laptops",
+    image: "https://images.pexels.com/photos/8532637/pexels-photo-8532637.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Laptop on a white table in soft daylight",
+    focus: "50% 55%",
+  },
   {
     category: "TVs",
     image: "https://images.pexels.com/photos/27164969/pexels-photo-27164969.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "Flat-screen TV on a wood-panelled wall in a bright living room",
     focus: "55% 45%",
   },
-  { category: "Watches", image: "/images/smartwatch.jpg", alt: "Smartwatch with a white strap" },
+  {
+    category: "Watches",
+    image: "https://images.pexels.com/photos/10997648/pexels-photo-10997648.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "White wristwatch on a light grey surface",
+    focus: "50% 50%",
+  },
   {
     category: "Speakers",
     image: "https://images.pexels.com/photos/4132534/pexels-photo-4132534.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "Round fabric smart speaker on a white surface",
     focus: "50% 55%",
   },
-  // The coffee machine, not the air fryer: no plain-background air fryer photo was available.
   {
     category: "Appliances",
-    image: "/images/coffee-machine.jpg",
-    alt: "Espresso machine on a white counter",
-    focus: "75% 40%",
+    image: "https://images.pexels.com/photos/12689255/pexels-photo-12689255.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "White kitchen counter with a blender by the window",
+    focus: "85% 45%",
+    zoom: 1.6,
+    zoomFrom: "88% 40%",
   },
 ];
-
-/** The 8 shown on the home page: two strong photos from each group (Fashion, Home, Beauty, Tech),
- *  so Inspiration reads as a mood board rather than a second list of every category. */
-const HOME_PICKS: Category[] = ["Bags", "Furniture", "Makeup", "Headphones", "Pants", "Lighting", "Fragrance", "TVs"];
-export const HOME_INSPIRATION = HOME_PICKS.map((c) => INSPIRATION.find((t) => t.category === c)!);
 
 /** The "Everything" tile in Shop by category (all of Discover). */
 export const EVERYTHING_PHOTO = {

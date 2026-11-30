@@ -54,3 +54,18 @@ Added 29 Nov 2026. Same Pexels License as above. These are not saved here; the s
 | Everything | Two plain white paper shopping bags on light grey | Mr. Mockup | https://www.pexels.com/photo/blank-paper-bags-12024975/ |
 
 Speakers and Everything added 30 Nov 2026; Pexels License checked the same day.
+
+### Replaced 1 Dec 2026
+
+Eight tiles moved from the original 3 Nov photos (still saved here, no longer shown) to these, to match the newer clean, neutral set. Pexels License checked the same day.
+
+| Tile | Shows | Photographer | Pexels page |
+|---|---|---|---|
+| Tops | Plain white T-shirt on a hanger, white wall | Marina Podrez | https://www.pexels.com/photo/white-t-shirt-hanging-on-a-rack-11671964/ |
+| Shoes | Cream strappy sandals on grey linen | JOEBETH . | https://www.pexels.com/photo/38858587/ |
+| Bedding | White bed linen in a bright bedroom | dada _design | https://www.pexels.com/photo/minimal-design-of-cozy-bed-with-white-linen-and-comforter-12277123/ |
+| Kitchen | White ceramic plate, bowls and mug | Галина Ласаева | https://www.pexels.com/photo/still-life-with-minimalist-tableware-11065504/ |
+| Skincare | Unbranded skincare bottles on linen | Polina ⠀ | https://www.pexels.com/photo/cosmetic-containers-on-a-gray-textile-8101513/ |
+| Laptops | Laptop on a white table, blank screen | Hanna Pad | https://www.pexels.com/photo/macbook-mockup-on-white-table-8532637/ |
+| Watches | White wristwatch on light grey | Nathan J Hilton | https://www.pexels.com/photo/close-up-of-a-wristwatch-10997648/ |
+| Appliances | White kitchen counter with a blender | Pew Nguyen | https://www.pexels.com/photo/blenders-on-top-of-a-kitchen-counter-12689255/ |
