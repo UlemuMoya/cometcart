@@ -20,7 +20,12 @@ export const INSPIRATION: { category: Category; image: string; alt: string; focu
     alt: "White wide-leg trousers against a white wall",
     focus: "50% 35%",
   },
-  { category: "Shoes", image: "/images/sneakers.jpg", alt: "Cream leather sneakers", focus: "50% 10%" },
+  {
+    category: "Shoes",
+    image: "https://images.pexels.com/photos/38858587/pexels-photo-38858587.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Cream strappy sandals on soft grey linen",
+    focus: "50% 50%",
+  },
   {
     category: "Bags",
     image: "https://images.pexels.com/photos/22434782/pexels-photo-22434782.jpeg?auto=compress&cs=tinysrgb&w=1200",

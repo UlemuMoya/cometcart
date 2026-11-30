@@ -57,7 +57,7 @@ Speakers and Everything added 30 Nov 2026; Pexels License checked the same day.
 
 ### Replaced 1 Dec 2026
 
-Six tiles changed to these: Tops, Bedding, Appliances and Makeup (earlier photos still saved here, no longer shown), and TVs and Bags (replacing the 29 Nov Pexels photos listed above), to match the newer clean, neutral set. Pexels License checked the same day.
+Seven tiles changed to these: Tops, Shoes, Bedding, Appliances and Makeup (earlier photos still saved here, no longer shown), and TVs and Bags (replacing the 29 Nov Pexels photos listed above), to match the newer clean, neutral set. Pexels License checked the same day.
 
 | Tile | Shows | Photographer | Pexels page |
 |---|---|---|---|
@@ -67,3 +67,4 @@ Six tiles changed to these: Tops, Bedding, Appliances and Makeup (earlier photos
 | TVs | TV on a bright white wall with an orchid | Max Vakhtbovych | https://www.pexels.com/photo/modern-tv-near-blooming-flowers-and-shelves-in-lounge-6782368/ |
 | Bags | Beige top-handle handbag on white | Muneeb Malhotra | https://www.pexels.com/photo/beige-bag-on-white-background-22434782/ |
 | Makeup | Unbranded foundation, concealer and sponge on white | DS stories | https://www.pexels.com/photo/close-up-shot-of-cosmetic-products-on-a-white-surface-7256094/ |
+| Shoes | Cream strappy sandals on grey linen | JOEBETH . | https://www.pexels.com/photo/38858587/ |
