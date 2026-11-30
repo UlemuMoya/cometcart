@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CategoryTile, categoryWash, washAt } from "@/components/CategoryIcon";
 import { isOwnPhoto } from "@/lib/photos";
 import Link from "next/link";
-import { formatRand, isStale, lowestOffer, priceNote } from "@/lib/format";
+import { formatRand, isStale, lowestOffer, priceNote, withoutBrackets } from "@/lib/format";
 import { badgeSaving } from "@/lib/sort";
 import type { Product } from "@/lib/types";
 import { CardRegistryMenu } from "./RegistryForms";
@@ -62,7 +62,7 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1 px-3.5 pb-3.5 pt-3 @max-[215px]:px-2.5 @max-[215px]:pb-2.5">
-        <h3 className="min-h-[2.6em] font-semibold">{product.name}</h3>
+        <h3 className="min-h-[2.6em] font-semibold">{withoutBrackets(product.name)}</h3>
         <span className="text-sm text-mute">
           {product.category} · {shops} shop{shops > 1 ? "s" : ""}
         </span>
@@ -76,7 +76,7 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
           )}
         </span>
         <span className="text-xs text-mute">
-          {priceNote(product.offers, product.similarItems)}
+          {withoutBrackets(priceNote(product.offers, product.similarItems))}
           {" · checked "}
           {best.checkedOn}
           {isStale(best.checkedAt) && <span className="text-warn"> · may have changed</span>}

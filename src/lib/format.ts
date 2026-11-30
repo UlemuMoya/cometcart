@@ -42,3 +42,9 @@ export function shopLabel(shop: string): { name: string; note?: string } {
   const m = shop.match(/^(.*?)\s*\((.+)\)\s*$/);
   return m ? { name: m[1], note: m[2] } : { name: shop };
 }
+
+/** Text without its bracketed parts: "JBL Flip 7 Speaker (Black)" → "JBL Flip 7 Speaker", for tidy cards.
+ *  Product pages keep the full name, model numbers included. */
+export function withoutBrackets(text: string): string {
+  return text.replace(/\s*\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim() || text;
+}
