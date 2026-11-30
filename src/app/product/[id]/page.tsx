@@ -11,6 +11,8 @@ import { ChangePhotoForm } from "@/components/ChangePhotoForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { RemoveFindButton } from "@/components/RemoveFindButton";
 import { SaveButton } from "@/components/SaveButton";
+import { PriceWatchButton } from "@/components/PriceWatchButton";
+import { isWatching } from "@/lib/alert-actions";
 import { ShareButtons } from "@/components/ShareButtons";
 import { formatRand, isStale, shopLabel } from "@/lib/format";
 import { otherShopLinks } from "@/lib/other-shops";
@@ -71,6 +73,7 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
   const canChangePhoto = owner || (!!user && !product.listed && product.addedBy === user.id);
   const canEdit = canChangePhoto || (!!user && product.offers.some((o) => o.addedBy === user.id));
   const registries = user ? await getMyRegistries() : [];
+  const watching = user && product.listed ? await isWatching(product.id) : false;
   // Only while a product has a single shop, to help find a second price; after that the leftover
   // suggestions are usually shops that don't sell the product.
   const elsewhere =
@@ -248,6 +251,8 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
               className="rounded-[6px] border border-line px-[18px] py-3 font-semibold hover:border-mute"
             />
           )}
+          {/* Price-drop alerts work for Discover products, saved or not. */}
+          {product.listed && <PriceWatchButton productId={product.id} signedIn={!!user} watching={watching} />}
         </div>
 
         {/* Sharing and gifting tucked into one menu, so the page leads with the prices. */}

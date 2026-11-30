@@ -88,8 +88,8 @@ export function PriceAlertsSwitch() {
         <strong>Price-drop notifications{status === "on" ? ": on" : ""}.</strong>{" "}
         <span className="text-mute">
           {status === "on"
-            ? "This device gets a notification when something you saved from Discover gets cheaper."
-            : "Get a notification on this device when something you saved from Discover gets cheaper. At most once a day."}
+            ? "This device gets a notification when something you saved, or set an alert for, gets cheaper."
+            : "Get a notification on this device when something you saved, or set an alert for, gets cheaper. At most once a day."}
         </span>
       </p>
       {status === "off" && (

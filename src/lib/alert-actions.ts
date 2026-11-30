@@ -28,3 +28,41 @@ export async function removePushSubscription(endpoint: string): Promise<void> {
   // Row-level security only lets people remove their own.
   await supabase.from("push_subscriptions").delete().eq("endpoint", endpoint);
 }
+
+/** "Alert me if the price drops" on a product page: follow this product's price. */
+export async function watchProduct(productId: string): Promise<{ ok: true } | { error: string }> {
+  if (!supabaseConfigured) return { error: "Price alerts aren’t connected yet." };
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "Please sign in first." };
+  // Row-level security only lets people add alerts for themselves.
+  const { error } = await supabase
+    .from("price_watches")
+    .upsert({ user_id: data.user.id, product_id: productId }, { onConflict: "user_id,product_id", ignoreDuplicates: true });
+  return error ? { error: "Couldn’t switch price alerts on for this product. Please try again." } : { ok: true };
+}
+
+/** Stop price-drop alerts for this product. Saving it to a wishlist still gives alerts. */
+export async function unwatchProduct(productId: string): Promise<{ ok: true } | { error: string }> {
+  if (!supabaseConfigured) return { error: "Price alerts aren’t connected yet." };
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "Please sign in first." };
+  const { error } = await supabase.from("price_watches").delete().eq("user_id", data.user.id).eq("product_id", productId);
+  return error ? { error: "Couldn’t switch price alerts off. Please try again." } : { ok: true };
+}
+
+/** Whether the signed-in person has price alerts on for this product. False if signed out. */
+export async function isWatching(productId: string): Promise<boolean> {
+  if (!supabaseConfigured) return false;
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return false;
+  const { data: row } = await supabase
+    .from("price_watches")
+    .select("product_id")
+    .eq("user_id", data.user.id)
+    .eq("product_id", productId)
+    .maybeSingle();
+  return !!row;
+}
