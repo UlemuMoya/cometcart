@@ -64,7 +64,10 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
   const saved = savedIds?.has(product.id) ?? false;
   // The site owner looks after Discover products; shoppers can change photos on their own private ones.
   const user = savedIds ? await getCurrentUser() : null;
-  const owner = !!user && product.listed === true && (await isOwner(user.id));
+  const siteOwner = !!user && (await isOwner(user.id));
+  const owner = siteOwner && product.listed === true;
+  // The site owner's own private product (added without "Put it in Discover"): offer to list it.
+  const canList = siteOwner && product.listed === false && product.addedBy === user?.id;
   const canChangePhoto = owner || (!!user && !product.listed && product.addedBy === user.id);
   const canEdit = canChangePhoto || (!!user && product.offers.some((o) => o.addedBy === user.id));
   const registries = user ? await getMyRegistries() : [];
@@ -325,6 +328,17 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
               </span>
             )}
             <ChangePhotoForm productId={product.id} />
+            {canList && (
+              <form action={setListed}>
+                <input type="hidden" name="productId" value={product.id} />
+                <input type="hidden" name="show" value="true" />
+                <input type="hidden" name="then" value="stay" />
+                <button type="submit" className="btn-grad rounded-[3px] px-3.5 py-2 font-semibold text-white">
+                  Put it in Discover
+                </button>{" "}
+                Only you can see this product now. This shows it to every shopper.
+              </form>
+            )}
             {owner && (
               <form action={setListed}>
                 <input type="hidden" name="productId" value={product.id} />

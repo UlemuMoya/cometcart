@@ -71,7 +71,7 @@ async function MyWishlist() {
   if (!items.length)
     return (
       <p className="py-6 text-mute">
-        Nothing saved yet. Tap “♡ Save to wishlist” on any product in{" "}
+        Nothing saved yet. Tap “♡ Wishlist” on any product in{" "}
         <Link href="/discover" className="text-acc underline">
           Discover
         </Link>{" "}

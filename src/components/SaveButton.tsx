@@ -8,10 +8,13 @@ import { toggleSave } from "@/lib/wishlist-actions";
 export function SaveButton({
   productId,
   saved: initial,
+  short = false,
   className,
 }: {
   productId: string;
   saved: boolean;
+  /** "♡ Wishlist" instead of "♡ Save to wishlist", for narrow product cards. */
+  short?: boolean;
   className?: string;
 }) {
   const router = useRouter();
@@ -39,7 +42,13 @@ export function SaveButton({
   return (
     <>
       <button type="button" aria-pressed={saved} disabled={pending} onClick={onClick} className={className}>
-        {saved ? (
+        {short ? (
+          // On narrow cards: "♡ Wishlist", filled and teal once it's in your wishlist.
+          <>
+            {saved ? "♥ Wishlist" : "♡ Wishlist"}
+            <span className="sr-only">{saved ? " (saved)" : ""}</span>
+          </>
+        ) : saved ? (
           "♥ Saved to wishlist"
         ) : (
           "♡ Save to wishlist"
