@@ -5,7 +5,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { RequestItemForm } from "@/components/RequestItemForm";
 import { SortSelect } from "@/components/SortSelect";
 import { getCatalogue, getTrending } from "@/lib/catalogue";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, CATEGORY_GROUPS, type CategoryGroup } from "@/lib/categories";
 import { formatRand } from "@/lib/format";
 import { searchProducts, type PriceRange } from "@/lib/search";
 import { parseSort, sortProducts, SORTS, type Sort } from "@/lib/sort";
@@ -40,7 +40,7 @@ const PRICE_RANGES: { label: string; min: number | null; max: number | null }[] 
   { label: "Over R5 000", min: 5000, max: null },
 ];
 
-type Filters = { q: string; cat: string | null; min: number | null; max: number | null; sort: Sort };
+type Filters = { q: string; cat: string | null; min: number | null; max: number | null; sort: Sort; group: CategoryGroup | null };
 
 export default function DiscoverPage(props: PageProps<"/discover">) {
   return (
@@ -62,6 +62,7 @@ function href(f: Filters) {
   if (f.min != null) params.set("min", String(f.min));
   if (f.max != null) params.set("max", String(f.max));
   if (f.sort !== "price") params.set("sort", f.sort);
+  if (f.group && !f.cat) params.set("group", f.group);
   const s = params.toString();
   return s ? `/discover?${s}` : "/discover";
 }
@@ -87,11 +88,16 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
     min: amount(params.min),
     max: amount(params.max),
     sort: parseSort(params.sort),
+    group: CATEGORY_GROUPS.find((g) => g.name === params.group)?.name ?? null,
   };
+  // A group (from the home page's See all) narrows Discover to its categories; picking a
+  // category chip replaces it.
+  const groupCats = f.cat ? null : (CATEGORY_GROUPS.find((g) => g.name === f.group)?.categories as readonly string[] | undefined);
 
   // Cards here keep just Compare and Save to wishlist; gifts go to registries from the Wishlist page.
   const [catalogue, savedIds] = await Promise.all([getCatalogue(), getSavedIds()]);
-  const { query, range, results: found, overBudget, related, category, categoryTyped } = searchProducts(catalogue, f.q, f.cat, {
+  const shown = groupCats ? catalogue.filter((p) => groupCats.includes(p.category)) : catalogue;
+  const { query, range, results: found, overBudget, related, category, categoryTyped } = searchProducts(shown, f.q, f.cat, {
     min: f.min,
     max: f.max,
   });
@@ -116,7 +122,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
       sameCategory ? `Closest in ${results[0].category}:` : "Closest options:"
     }`;
   else if (results.length)
-    status = `${results.length} result${results.length > 1 ? "s" : ""}${what ? ` ${query.words.length ? "for " : ""}${what}` : ""}${category ? ` in ${category}` : ""}`;
+    status = `${results.length} result${results.length > 1 ? "s" : ""}${what ? ` ${query.words.length ? "for " : ""}${what}` : ""}${category ? ` in ${category}` : groupCats ? ` in ${f.group}` : ""}`;
 
   const chip = (current: boolean) =>
     `block whitespace-nowrap rounded-[3px] border px-3.5 py-[7px] text-sm ${
@@ -151,6 +157,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
         {f.min != null && <input type="hidden" name="min" value={f.min} />}
         {f.max != null && <input type="hidden" name="max" value={f.max} />}
         {f.sort !== "price" && <input type="hidden" name="sort" value={f.sort} />}
+        {groupCats && <input type="hidden" name="group" value={f.group ?? ""} />}
         <input
           type="search"
           name="q"
@@ -177,9 +184,9 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
           {[null, ...CATEGORIES].map((c) => (
             <li key={c ?? "All"} className="flex-none">
               <Link
-                href={href({ ...f, q: categoryTyped ? "" : f.q, cat: c })}
-                aria-current={c === category ? "page" : undefined}
-                className={chip(c === category)}
+                href={href({ ...f, q: categoryTyped ? "" : f.q, cat: c, group: null })}
+                aria-current={c === category && !(c === null && groupCats) ? "page" : undefined}
+                className={chip(c === category && !(c === null && groupCats))}
               >
                 {c ?? "All"}
               </Link>

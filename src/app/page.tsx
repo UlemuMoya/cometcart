@@ -1,7 +1,6 @@
 import { CategoryFlipTiles } from "@/components/CategoryFlipTiles";
 import Link from "next/link";
 import { Suspense } from "react";
-import { GroupTabs } from "@/components/GroupTabs";
 import { ProductCard } from "@/components/ProductCard";
 import { CATEGORY_GROUPS } from "@/lib/categories";
 import { SearchBar } from "@/components/SearchBar";
@@ -102,10 +101,12 @@ const NEW_DAYS = 7;
 const PICKS = 4;
 
 /**
- * The best few products, with tabs for All, Fashion, Home, Beauty and Tech. In each tab:
+ * The best few products in each group (Fashion, Home, Beauty, Tech), each with a See all link.
+ * In each group:
  * biggest saving first (identical products only, so the saving is real), then what's trending,
  * topped up with the newest. Cards are labelled "Trending" (most saved and visited in the last
- * 30 days) or "New" (added this week). A group with no products gets no tab.
+ * 30 days) or "New" (added this week). Phones show 2 per group to keep the page short.
+ * A group with no products is left out.
  */
 async function TopPicks() {
   const [catalogue, wishlist] = await Promise.all([getCatalogue(), getMyWishlist()]);
@@ -122,33 +123,38 @@ async function TopPicks() {
     // catalogue is newest first, so the top-up is the newest products.
     return [...new Set([...best, ...list])].slice(0, PICKS);
   };
-  const grid = (list: Product[]) => (
-    // Phones: two across, going down. Wider screens: one row of 4.
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-      {list.map((p, i) => (
-        <ProductCard key={p.id} index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
-      ))}
-    </div>
-  );
-  const tabs = [
-    { name: "All", content: grid(pick(catalogue)) },
-    ...CATEGORY_GROUPS.map((g) => {
-      const inGroup = catalogue.filter((p) => (g.categories as readonly string[]).includes(p.category));
-      return inGroup.length ? { name: g.name, content: grid(pick(inGroup)) } : null;
-    }).filter((t) => t !== null),
-  ];
+  const sections = CATEGORY_GROUPS.map((g) => ({
+    name: g.name,
+    picks: pick(catalogue.filter((p) => (g.categories as readonly string[]).includes(p.category))),
+  })).filter((g) => g.picks.length);
 
   return (
     <>
       <h2 className="sec-title">Top picks today</h2>
-      <p className="-mt-2 mb-3 text-sm text-mute">Biggest savings first, plus what shoppers are saving and visiting.</p>
-      <GroupTabs label="Top picks by group" tabs={tabs} />
-      <p className="mt-2.5 text-[13px] text-mute">
-        Trending: most saved and visited in the last 30 days. New: added this week.{" "}
-        <Link href="/discover" className="text-acc underline">
-          See everything
-        </Link>
+      <p className="-mt-2 mb-1 text-sm text-mute">
+        Biggest savings first in each group, plus what shoppers are saving and visiting.
       </p>
+      {sections.map((g) => (
+        <section key={g.name} aria-labelledby={`picks-${g.name}`} className="mt-6">
+          <div className="mb-2.5 flex items-baseline justify-between gap-3">
+            <h3 id={`picks-${g.name}`} className="font-display text-[26px] font-semibold leading-tight">
+              {g.name}
+            </h3>
+            <Link href={`/discover?group=${g.name}`} className="text-sm font-semibold text-acc underline">
+              See all<span className="sr-only"> {g.name}</span>
+            </Link>
+          </div>
+          {/* Phones: two cards side by side. Wider screens: a row of up to 4. */}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {g.picks.map((p, i) => (
+              <div key={p.id} className={i >= 2 ? "max-md:hidden" : undefined}>
+                <ProductCard index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p className="mt-4 text-[13px] text-mute">Trending: most saved and visited in the last 30 days. New: added this week.</p>
     </>
   );
 }
