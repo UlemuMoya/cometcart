@@ -37,7 +37,7 @@ export function ProductCard({ product, badge, saved, index, registries }: Props)
           {badge && <span className="rounded-[3px] btn-grad px-2 py-[3px] text-xs text-white">{badge}</span>}
           {save && (
             <span className="rounded-full bg-warm px-2 py-[3px] text-xs font-bold text-[#04211b]">
-              Save {formatRand(save)}
+              Save up to {formatRand(save)}
             </span>
           )}
         </span>

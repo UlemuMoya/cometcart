@@ -128,7 +128,7 @@ async function Savings() {
                   <CategoryTile category={p.category} />
                 )}
                 <span className="absolute left-2 top-2 rounded-full bg-warm px-2 py-[3px] text-xs font-bold text-[#04211b]">
-                  Save {formatRand(save)}
+                  Save up to {formatRand(save)}
                 </span>
               </span>
               <span className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
