@@ -31,8 +31,6 @@ export async function generateMetadata(props: PageProps<"/discover">): Promise<M
   };
 }
 
-const EXAMPLES = ["air fryer", "shoes", "headphones under R1000", "55-inch TV"];
-
 const PRICE_RANGES: { label: string; min: number | null; max: number | null }[] = [
   { label: "Any price", min: null, max: null },
   { label: "Under R500", min: null, max: 500 },
@@ -219,17 +217,6 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
               🙋 Can’t find it? Request an item
             </Link>
           </p>
-          {/* Example searches, only until someone has searched. */}
-          {!f.q && (
-            <p className="mb-[18px] text-sm text-mute">
-              Try
-              {EXAMPLES.map((ex) => (
-                <Link key={ex} href={href({ q: ex, cat: null, min: null, max: null, sort: f.sort })} className="px-1.5 text-acc underline">
-                  {ex}
-                </Link>
-              ))}
-            </p>
-          )}
 
           {results.length ? (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
