@@ -8,6 +8,7 @@ const TABS = [
   { href: "/discover", label: "Discover" },
   { href: "/wishlist", label: "Wishlist" },
   { href: "/registry", label: "Registries" },
+  { href: "/add", label: "Add a product" },
 ];
 
 /** The main tabs. `current` is the highlighted tab, or null while it's unknown. */

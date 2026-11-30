@@ -27,6 +27,7 @@ const TABS = [
       </>
     ),
   },
+  { href: "/add", label: "Add a product", icon: <path d="M5 12h14M12 5v14" /> },
 ];
 
 /** `current` is the highlighted tab, or null while the page address isn't known yet. */
@@ -36,7 +37,7 @@ export function BottomTabs({ current }: { current: string | null }) {
       aria-label="Main (phone)"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[rgba(8,16,52,.97)] pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {TABS.map((tab) => {
           const on = current === tab.href || (tab.href !== "/" && !!current?.startsWith(`${tab.href}/`));
           return (
@@ -51,7 +52,8 @@ export function BottomTabs({ current }: { current: string | null }) {
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   {tab.icon}
                 </svg>
-                {tab.label}
+                {/* Longer labels like "Add a product" wrap neatly onto two short lines. */}
+                <span className="px-1 text-center leading-tight">{tab.label}</span>
               </Link>
             </li>
           );
