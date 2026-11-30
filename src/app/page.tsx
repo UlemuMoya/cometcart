@@ -96,6 +96,8 @@ async function AccountDeleted({ searchParams }: Pick<PageProps<"/">, "searchPara
 }
 
 const NEW_DAYS = 7;
+/** Just the top few, to keep the home page clean; Discover has the rest. */
+const PICKS = 4;
 
 /**
  * One row instead of two: where comparing shops saves the most, plus what's trending.
@@ -108,8 +110,8 @@ async function TopPicks() {
   const found = await getTrending(catalogue);
   const trending = new Set(found.length >= 3 ? found.slice(0, 8) : []);
   const deals = catalogue.filter((p) => badgeSaving(p) != null);
-  const picks = [...new Set([...deals, ...trending])].sort((a, b) => saving(b) - saving(a)).slice(0, 8);
-  const shown = picks.length ? picks : catalogue.slice(0, 8);
+  const picks = [...new Set([...deals, ...trending])].sort((a, b) => saving(b) - saving(a)).slice(0, PICKS);
+  const shown = picks.length ? picks : catalogue.slice(0, PICKS);
   if (!shown.length) return null;
 
   const label = (p: Product) => (trending.has(p) ? "Trending" : addedWithin(p, NEW_DAYS) ? "New" : undefined);
@@ -119,11 +121,10 @@ async function TopPicks() {
     <>
       <h2 className="sec-title">Top picks today</h2>
       <p className="-mt-2 mb-3 text-sm text-mute">Biggest savings first, plus what shoppers are saving and visiting.</p>
-      <div className="flex gap-3.5 overflow-x-auto pb-2 [scrollbar-width:thin]">
+      {/* A tidy grid, no sideways scrolling: 2 across on phones, 4 on wider screens. */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {shown.map((p, i) => (
-          <div key={p.id} className="w-[230px] flex-none">
-            <ProductCard index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
-          </div>
+          <ProductCard key={p.id} index={i} product={p} badge={label(p)} saved={wishlist === undefined ? false : saved.has(p.id)} />
         ))}
       </div>
       <p className="mt-1.5 text-[13px] text-mute">
