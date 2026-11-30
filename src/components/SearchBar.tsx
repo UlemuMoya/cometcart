@@ -10,7 +10,7 @@ const SUGGESTIONS = [...CATEGORIES, "air fryer under R1500", "wireless headphone
 
 // A plain form: works without JavaScript and sends people to Discover with ?q=
 export function SearchBar({
-  placeholder = "Search any product, or paste a shop link",
+  placeholder = "Search any product in your own words",
   defaultValue,
 }: Props) {
   return (

@@ -103,7 +103,7 @@ export function HeaderSearch({
             ref={input}
             type="search"
             name="q"
-            placeholder="Search any product, or paste a shop link"
+            placeholder="Search any product in your own words"
             aria-label="Search for a product"
             list="header-search-suggestions"
             autoComplete="off"

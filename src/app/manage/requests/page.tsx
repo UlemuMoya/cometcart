@@ -12,7 +12,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Item requests", robots: { index: false, follow: false } };
 
 // Owner only. The daily update works through the open requests here:
-// find the item at 3 shops, add it with Paste a link (ticking "Put it in Discover"),
+// find the item at 3 shops, add it with Add a product (ticking "Put it in Discover"),
 // then mark the request "Added" with the new product's link, or "Couldn't find it".
 export default function RequestsPage() {
   return (

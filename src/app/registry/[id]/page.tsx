@@ -80,7 +80,7 @@ async function Registry({ params }: Pick<PageProps<"/registry/[id]">, "params">)
         </Link>{" "}
         and use <strong>🎁 Add to registry</strong>.{" "}
         <Link href="/add" className="text-acc underline">
-          Paste a link
+          Add a product
         </Link>{" "}
         first for gifts from other shops.
       </p>

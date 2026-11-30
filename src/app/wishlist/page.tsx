@@ -77,7 +77,7 @@ async function MyWishlist() {
         </Link>
         , or{" "}
         <Link href="/add" className="text-acc underline">
-          paste a link from any shop
+          add a product from any shop
         </Link>
         , and it appears here.
       </p>
