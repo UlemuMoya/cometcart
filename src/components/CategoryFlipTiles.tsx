@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { COLOUR_CYCLE as COLOURS } from "@/components/CategoryIcon";
 import { CATEGORIES } from "@/lib/categories";
+import { INSPIRATION } from "@/data/inspiration";
 
 // Every category plus one "Everything" tile, so the tiles fill even rows (3 rows of 6).
 const ALL = "Everything";
@@ -15,6 +17,9 @@ const discover = (cat: string, max?: number) => {
   if (max) q.set("max", String(max));
   return `/discover${q.size ? `?${q}` : ""}`;
 };
+
+// The licensed category photos (Pexels). Categories without one keep their colour.
+const PHOTOS = new Map(INSPIRATION.map((t) => [t.category as string, t]));
 
 const optionClass = "flex h-[38px] items-center justify-center rounded-[3px] border border-line bg-bg text-sm hover:border-mute";
 
@@ -36,6 +41,7 @@ export function CategoryFlipTiles() {
     <ul className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0">
       {TILES.map((c, i) => {
         const [from, to] = COLOURS[i % COLOURS.length];
+        const photo = PHOTOS.get(c);
         return (
           <li key={c} className="relative h-44 w-[148px] flex-none md:h-32 md:w-auto">
             {flipped === c ? (
@@ -71,15 +77,35 @@ export function CategoryFlipTiles() {
                 onClick={() => setFlipped(c)}
                 aria-label={`${c}: show budget options`}
                 style={{ background: `linear-gradient(145deg, ${from}, ${to})` }}
-                className="flip-in absolute inset-0 flex items-end rounded-[4px] p-3.5 text-left text-white md:p-3"
+                className="flip-in absolute inset-0 flex items-end overflow-hidden rounded-[4px] p-3.5 text-left text-white md:p-3"
               >
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="absolute right-3 top-3 opacity-80">
+                {photo && (
+                  <>
+                    <Image
+                      src={photo.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 767px) 148px, 160px"
+                      className="object-cover"
+                      style={{
+                        objectPosition: photo.focus ?? "50% 50%",
+                        ...(photo.zoom ? { transform: `scale(${photo.zoom})`, transformOrigin: photo.zoomFrom ?? photo.focus } : {}),
+                      }}
+                    />
+                    {/* A dark fade at the bottom keeps the white category name readable on any photo. */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,11,36,.85),rgba(5,11,36,.1)_65%)]"
+                    />
+                  </>
+                )}
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="absolute right-3 top-3 opacity-90 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,.6))]">
                   <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" />
                   <path d="M21 3v5h-5" />
                   <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" />
                   <path d="M3 21v-5h5" />
                 </svg>
-                <span className="font-display text-[25px] font-semibold [text-shadow:0_1px_6px_rgba(0,0,0,.35)] md:text-[22px]">{c}</span>
+                <span className="relative font-display text-[25px] font-semibold [text-shadow:0_1px_6px_rgba(0,0,0,.5)] md:text-[22px]">{c}</span>
               </button>
             )}
           </li>
