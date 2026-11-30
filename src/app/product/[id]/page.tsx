@@ -279,7 +279,7 @@ async function Product({ params }: Pick<PageProps<"/product/[id]">, "params">) {
         )}
 
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {owner && (
+          {(owner || canList) && (
             <Link href={`/add?product=${product.id}`} className="text-acc underline">
               + Add another shop’s price
             </Link>
