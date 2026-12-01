@@ -134,7 +134,11 @@ export default function PrivacyPage() {
       <p className={p}>We use trusted service providers (“operators”) who may only use your information to help run Cometcart:</p>
       <ul className={ul}>
         <li>
-          <strong>Supabase</strong> stores our database, sign-in details and photos, and sends our account emails.
+          <strong>Supabase</strong> stores our database, sign-in details and photos.
+        </li>
+        <li>
+          <strong>Resend</strong> delivers our account emails, such as sign-up confirmations and password resets, from
+          servers in Ireland. It sees your email address and the email we send you.
         </li>
         <li>
           <strong>Vercel</strong> hosts the website. Like most websites, its servers briefly log technical details
