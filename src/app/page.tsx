@@ -1,8 +1,10 @@
 import { CategoryFlipTiles } from "@/components/CategoryFlipTiles";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { CATEGORY_GROUPS } from "@/lib/categories";
+import { shopsInCatalogue } from "@/lib/shops";
 import { SearchBar } from "@/components/SearchBar";
 import { getCatalogue, getTrending } from "@/lib/catalogue";
 import { getMyWishlist } from "@/lib/wishlist";
@@ -67,6 +69,9 @@ export default function Home(props: PageProps<"/">) {
         </Link>{" "}
         and we’ll compare it at 3 shops for you.
       </p>
+      <Suspense>
+        <ShopCount />
+      </Suspense>
 
       <Suspense
         fallback={
@@ -150,5 +155,20 @@ async function TopPicks() {
       </div>
       <p className="mt-3 text-[13px] text-mute">Trending: most saved and visited in the last 30 days. New: added this week.</p>
     </>
+  );
+}
+
+/** "Comparing prices at 26 South African shops · See all shops": the number follows the live prices. */
+async function ShopCount() {
+  await connection(); // always today's count
+  const shops = shopsInCatalogue(await getCatalogue());
+  if (!shops.length) return null;
+  return (
+    <p className="mb-2 text-sm text-mute">
+      Comparing prices at {shops.length} South African shops ·{" "}
+      <Link href="/shops" className="font-semibold text-acc underline">
+        See all shops
+      </Link>
+    </p>
   );
 }

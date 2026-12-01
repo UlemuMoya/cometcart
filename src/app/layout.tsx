@@ -84,6 +84,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Request an item
             </Link>
             {" · "}
+            <Link href="/shops" className="text-acc underline">
+              Shops we compare
+            </Link>
+            {" · "}
             <Link href="/list-your-shop" className="text-acc underline">
               List your shop
             </Link>

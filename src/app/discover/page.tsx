@@ -9,6 +9,7 @@ import { CATEGORIES, CATEGORY_GROUPS, type CategoryGroup } from "@/lib/categorie
 import { formatRand } from "@/lib/format";
 import { searchProducts, type PriceRange } from "@/lib/search";
 import { parseSort, sortProducts, SORTS, type Sort } from "@/lib/sort";
+import { soldAt } from "@/lib/shops";
 import { getSavedIds } from "@/lib/wishlist";
 import type { Metadata } from "next";
 
@@ -17,7 +18,7 @@ import type { Metadata } from "next";
 export async function generateMetadata(props: PageProps<"/discover">): Promise<Metadata> {
   const params = await props.searchParams;
   const cat = typeof params.cat === "string" && (CATEGORIES as readonly string[]).includes(params.cat) ? params.cat : null;
-  const filtered = ["q", "min", "max", "sort"].some((k) => typeof params[k] === "string" && params[k] !== "");
+  const filtered = ["q", "min", "max", "sort", "shop"].some((k) => typeof params[k] === "string" && params[k] !== "");
   const title = cat ? `${cat}: compare prices` : "Discover";
   const description = cat
     ? `Compare ${cat.toLowerCase()} prices at different shops side by side, cheapest first, each with the date it was checked.`
@@ -40,7 +41,16 @@ const PRICE_RANGES: { label: string; min: number | null; max: number | null }[] 
   { label: "Over R5 000", min: 5000, max: null },
 ];
 
-type Filters = { q: string; cat: string | null; min: number | null; max: number | null; sort: Sort; group: CategoryGroup | null };
+type Filters = {
+  q: string;
+  cat: string | null;
+  min: number | null;
+  max: number | null;
+  sort: Sort;
+  group: CategoryGroup | null;
+  /** From "Shops we compare": only products with a price at this shop. */
+  shop: string | null;
+};
 
 export default function DiscoverPage(props: PageProps<"/discover">) {
   return (
@@ -63,6 +73,7 @@ function href(f: Filters) {
   if (f.max != null) params.set("max", String(f.max));
   if (f.sort !== "price") params.set("sort", f.sort);
   if (f.group && !f.cat) params.set("group", f.group);
+  if (f.shop) params.set("shop", f.shop);
   const s = params.toString();
   return s ? `/discover?${s}` : "/discover";
 }
@@ -89,6 +100,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
     max: amount(params.max),
     sort: parseSort(params.sort),
     group: CATEGORY_GROUPS.find((g) => g.name === params.group)?.name ?? null,
+    shop: typeof params.shop === "string" && params.shop.trim() ? params.shop.trim().slice(0, 60) : null,
   };
   // A group (from the home page's See all) narrows Discover to its categories; picking a
   // category chip replaces it.
@@ -96,7 +108,9 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
 
   // Cards here keep just Compare and Save to wishlist; gifts go to registries from the Wishlist page.
   const [catalogue, savedIds] = await Promise.all([getCatalogue(), getSavedIds()]);
-  const shown = groupCats ? catalogue.filter((p) => groupCats.includes(p.category)) : catalogue;
+  const shown = catalogue.filter(
+    (p) => (!groupCats || groupCats.includes(p.category)) && (!f.shop || soldAt(p, f.shop)),
+  );
   const { query, range, results: found, overBudget, related, category, categoryTyped } = searchProducts(shown, f.q, f.cat, {
     min: f.min,
     max: f.max,
@@ -122,7 +136,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
       sameCategory ? `Closest in ${results[0].category}:` : "Closest options:"
     }`;
   else if (results.length)
-    status = `${results.length} result${results.length > 1 ? "s" : ""}${what ? ` ${query.words.length ? "for " : ""}${what}` : ""}${category ? ` in ${category}` : groupCats ? ` in ${f.group}` : ""}`;
+    status = `${results.length} result${results.length > 1 ? "s" : ""}${what ? ` ${query.words.length ? "for " : ""}${what}` : ""}${category ? ` in ${category}` : groupCats ? ` in ${f.group}` : ""}${f.shop ? ` at ${f.shop}` : ""}`;
 
   const chip = (current: boolean) =>
     `block whitespace-nowrap rounded-[3px] border px-3.5 py-[7px] text-sm ${
@@ -158,6 +172,7 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
         {f.max != null && <input type="hidden" name="max" value={f.max} />}
         {f.sort !== "price" && <input type="hidden" name="sort" value={f.sort} />}
         {groupCats && <input type="hidden" name="group" value={f.group ?? ""} />}
+        {f.shop && <input type="hidden" name="shop" value={f.shop} />}
         <input
           type="search"
           name="q"
@@ -215,7 +230,17 @@ async function Results({ searchParams }: Pick<PageProps<"/discover">, "searchPar
             <div className="mt-3">{priceFilter}</div>
           </details>
           <p className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-mute">
-            <span aria-live="polite">{status}</span>
+            <span>
+              <span aria-live="polite">{status}</span>
+              {f.shop && (
+                <>
+                  {" · "}
+                  <Link href={href({ ...f, shop: null })} className="text-acc underline">
+                    All shops
+                  </Link>
+                </>
+              )}
+            </span>
             {results.length > 1 && <SortSelect current={f.sort} hrefs={sortHrefs} />}
             <Link
               href={`/request${f.q ? `?what=${encodeURIComponent(f.q)}` : ""}`}
