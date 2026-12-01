@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 // Who is responsible for personal information (POPIA "responsible party" and Information Officer).
 const RESPONSIBLE = "Ulemu Moya";
 const CONTACT_EMAIL = "cometcartonline@gmail.com";
-const UPDATED = "4 November 2026";
+const UPDATED = "1 December 2026";
 
 const h2 = "sec-title !text-2xl";
 const p = "mb-3 max-w-[720px] text-soft";
@@ -61,7 +61,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Price-drop notifications, if you allow them:</strong> the address your browser gives us for sending
-          notifications to that device. Turn them off at any time on your Wishlist page.
+          notifications to that device, and the products you’ve asked to be alerted about. Turn alerts off for one
+          product on its page (“Price alerts on”), or for a device on your Wishlist page.
         </li>
         <li>
           <strong>“Visit shop” clicks:</strong> which product and shop you clicked through to, and when. If you’re
