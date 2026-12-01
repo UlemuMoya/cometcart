@@ -44,6 +44,8 @@ export function RequestItemForm({ what = "", compact = false }: { what?: string;
           <input name="budget" inputMode="decimal" maxLength={12} placeholder="R" className={field} />
         </label>
       </div>
+      {/* Hidden from people; bots tend to fill it in. */}
+      <input name="nickname" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {state.error && (
         <p role="alert" className="text-sm text-bad">
           {state.error}

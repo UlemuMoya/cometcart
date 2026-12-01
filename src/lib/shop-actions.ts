@@ -41,7 +41,14 @@ export async function applyShop(_prev: FormState, form: FormData): Promise<FormS
     phone: text(form, "phone", 40) || null,
     message: text(form, "message", 2000) || null,
   });
-  if (error) return { error: "Couldn’t send your application. Please try again, or email us." };
+  if (error)
+    return {
+      error: error.message.includes("cometcart:duplicate")
+        ? "We’ve already received an application from this email address today. We’ll be in touch."
+        : error.message.includes("cometcart:busy")
+          ? "We’re getting lots of applications right now. Please try again a bit later, or email us."
+          : "Couldn’t send your application. Please try again, or email us.",
+    };
   return { message: "Thanks! We’ve received your application and will be in touch by email." };
 }
 

@@ -12,9 +12,23 @@ function text(form: FormData, key: string, max: number) {
   return String(form.get(key) ?? "").trim().slice(0, max);
 }
 
+/** What to say when the database turns a request away (see migration 0018). */
+function limitMessage(reason: string, signedIn: boolean): string {
+  if (reason.includes("cometcart:duplicate"))
+    return "You’ve already asked for this today, so we’re on it. No need to send it again.";
+  if (reason.includes("cometcart:too_many"))
+    return "You’ve sent quite a few requests this hour. Please try again a bit later.";
+  if (reason.includes("cometcart:busy"))
+    return signedIn
+      ? "Lots of requests right now. Please try again a bit later."
+      : "Lots of requests right now. Please try again a bit later, or sign in to send yours.";
+  return "Couldn’t send your request. Please try again.";
+}
+
 /** "Request an item": anyone can ask for something Cometcart doesn't have yet. */
 export async function requestItem(_prev: FormState, form: FormData): Promise<FormState> {
   if (!supabaseConfigured) return { error: "Requests aren’t switched on yet." };
+  if (text(form, "nickname", 100)) return { message: "Thanks! We’ll look for it at 3 shops." }; // hidden field only bots fill in
   const what = text(form, "what", 200);
   const link = text(form, "link", 1000);
   const budgetText = text(form, "budget", 12).replace(/[^\d.]/g, "");
@@ -30,7 +44,7 @@ export async function requestItem(_prev: FormState, form: FormData): Promise<For
   const { error } = await supabase
     .from("item_requests")
     .insert({ what, link: link || null, budget_zar: budget, user_id: data.user?.id ?? null });
-  if (error) return { error: "Couldn’t send your request. Please try again." };
+  if (error) return { error: limitMessage(error.message, !!data.user) };
   return {
     message: data.user
       ? "Thanks! We’ll look for it at 3 shops. You can follow it under Your requests."
