@@ -5,7 +5,7 @@
   --color-bg: #050b24;
   --color-card: #0c1745;
   --color-ink: #ecf3ff;
-  --color-mute: #9bb0e0;
+  --color-mute: #b4c2ea; /* a touch lighter so it reads on the pink end of the background */
   --color-line: #1c2f72;
   --color-acc: #7dd3fc;
   --color-warm: #5eead4;
@@ -24,12 +24,12 @@
   color-scheme: dark;
 }
 
-/* Aurora purple: deep indigo through purple to plum, dark enough for easy reading. */
+/* Sunset aurora: indigo sweeping through purple and plum to a rose-pink glow, dark enough for easy reading. */
 body {
   background:
-    radial-gradient(ellipse 80% 40% at 15% -5%, rgba(139, 92, 246, 0.18), transparent 70%),
-    radial-gradient(ellipse 70% 40% at 85% 0%, rgba(192, 38, 211, 0.18), transparent 70%),
-    linear-gradient(120deg, #1a1460 0%, #3a1278 55%, #5a1280 100%),
+    radial-gradient(ellipse 60% 50% at 10% 0%, rgba(139, 92, 246, 0.2), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 95% 95%, rgba(244, 114, 182, 0.12), transparent 70%),
+    linear-gradient(140deg, #1d1566 0%, #4a1585 35%, #6a1a80 65%, #7d1858 100%),
     var(--color-bg);
   background-attachment: fixed;
   color: var(--color-ink);
@@ -43,15 +43,15 @@ body {
 }
 
 @layer components {
-  /* Main call-to-action gradient: violet through purple to magenta (Aurora purple). */
+  /* Main call-to-action gradient: violet through magenta to rose (Sunset aurora). */
   .btn-grad {
-    background: linear-gradient(120deg, #6d28d9, #8a2fc0 55%, #c026d3);
+    background: linear-gradient(120deg, #7c3aed, #c026d3 50%, #db2777);
     color: #fff;
   }
 
   /* Stand-in when a product has no photo: indigo, purple and plum. */
   .ph-grad {
-    background: linear-gradient(135deg, #2f2480, #5a1280 60%, #8a2fc0);
+    background: linear-gradient(135deg, #2f2480, #6a1a80 55%, #9d174d);
   }
 
   /* Section headings with the aurora underline. */
@@ -63,7 +63,7 @@ body {
     margin: 34px 0 12px;
     padding-bottom: 6px;
     border-bottom: 2px solid transparent;
-    border-image: linear-gradient(90deg, #7c3aed, #c026d3, #e879f9) 1;
+    border-image: linear-gradient(90deg, #8b5cf6, #d946ef, #f472b6) 1;
   }
 
   /* The home page heading block: one solid colour so the text reads clearly. */

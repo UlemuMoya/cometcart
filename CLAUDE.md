@@ -20,7 +20,7 @@ Reference design: `reference/cometcart-prototype.html` is a clickable prototype 
 
 ## Look and feel
 - Dark "night sky" theme throughout: deep navy base (about #050b24), cards (#0c1745), soft blue lines (#1c2f72).
-- Comet and aurora accents: teal-green (#5eead4), electric blue, violet and pink. Buttons and selected tabs use the "Aurora purple" gradient from #6d28d9 through #8a2fc0 to #c026d3 with white text; the page background runs #1a1460 → #3a1278 → #5a1280 (chosen by the owner, 1 Dec 2026). Teal-green (#5eead4) stays for accents like savings badges and focus rings.
+- Comet and aurora accents: teal-green (#5eead4), electric blue, violet and pink. Buttons and selected tabs use the "Sunset aurora" gradient from #7c3aed through #c026d3 to #db2777 with white text; the page background sweeps #1d1566 → #4a1585 → #6a1a80 → #7d1858 with a violet glow top-left and a soft rose-pink glow bottom-right (chosen by the owner, 1 Dec 2026). Secondary text is #b4c2ea so it stays readable on the pink end. Teal-green (#5eead4) stays for accents like savings badges and focus rings.
 - Fonts: Cormorant Garamond for headings, DM Sans for body, Allura only for rare handwritten accents.
 - Home screen: a starry aurora masthead with the headline and one-line description, a search bar, inspiration tiles with photos, trending finds, saved collections, and an always-available assistant button.
 - Use plain, generic category names: Tops, Pants, Shoes, Bags, Furniture, Bedding, Lighting, Kitchen, Makeup, Skincare, Fragrance, Headphones, Laptops, TVs, Watches, Appliances.
