@@ -24,6 +24,9 @@ export const metadata: Metadata = {
 
 const STEPS = ["Search in your own words", "Compare shops, cheapest first", "Save it or share on WhatsApp"];
 
+/** The line under the heading: a shopper's journey, in words that don't repeat the heading. */
+const STORY = "Got your eye on something? See what every shop is asking for it, then save it for later or send it to a friend.";
+
 export default function Home(props: PageProps<"/">) {
   return (
     <>
@@ -37,6 +40,7 @@ export default function Home(props: PageProps<"/">) {
             <br />
             in South Africa
           </h1>
+          <p className="max-w-[52ch] text-[17px] text-soft">{STORY}</p>
           <HeroSearch />
         </div>
         <div className="min-w-0 flex-[1_1_300px]">
