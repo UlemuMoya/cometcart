@@ -42,7 +42,7 @@ export const CATEGORY_WORDS: Record<(typeof CATEGORIES)[number], string[]> = {
   Appliances: ["appliance", "appliances", "air fryer", "blender", "kettle", "toaster", "vacuum", "coffee", "microwave"],
 };
 
-/** The four groups shoppers think in, for Top picks tabs and "You might also like". */
+/** The four groups shoppers think in, for Discover and "You might also like". */
 export const CATEGORY_GROUPS = [
   { name: "Fashion", categories: ["Tops", "Pants", "Shoes", "Bags"] },
   { name: "Home", categories: ["Furniture", "Bedding", "Lighting", "Kitchen", "Appliances"] },

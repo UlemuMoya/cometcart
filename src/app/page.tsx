@@ -2,16 +2,13 @@ import { CategoryFlipTiles } from "@/components/CategoryFlipTiles";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { ProductCard } from "@/components/ProductCard";
-import { CATEGORY_GROUPS } from "@/lib/categories";
 import { shopsInCatalogue } from "@/lib/shops";
 import { HeroSearch } from "@/components/HeroSearch";
 import { PriceGapCard, type PriceGap } from "@/components/PriceGapCard";
-import { getCatalogue, getTrending } from "@/lib/catalogue";
-import { getMyWishlist } from "@/lib/wishlist";
+import { getCatalogue } from "@/lib/catalogue";
 import type { Metadata } from "next";
 import { formatRand, shopLabel, withoutBrackets } from "@/lib/format";
-import { addedWithin, badgeSaving, saving } from "@/lib/sort";
+import { badgeSaving, saving } from "@/lib/sort";
 import type { Product } from "@/lib/types";
 
 const HOME_DESCRIPTION =
@@ -80,16 +77,6 @@ export default function Home(props: PageProps<"/">) {
         and we’ll compare it at 3 shops for you.
       </p>
 
-      <Suspense
-        fallback={
-          <>
-            <h2 className="sec-title">Top picks today</h2>
-            <div className="h-[300px] animate-pulse rounded-[10px] bg-card motion-reduce:animate-none" />
-          </>
-        }
-      >
-        <TopPicks />
-      </Suspense>
 
       <h2 className="sec-title">Shop by category</h2>
       <p className="mb-3 text-[15px] text-mute">Tap a category to pick a price range, or see all of it.</p>
@@ -108,61 +95,10 @@ async function AccountDeleted({ searchParams }: Pick<PageProps<"/">, "searchPara
   );
 }
 
-const NEW_DAYS = 7;
-
-/**
- * One top pick from each group (Fashion, Home, Beauty, Tech), each with a See all link.
- * Savings live in the "Biggest price gaps" card at the top, so Top picks is about what
- * shoppers love instead: what's trending (most saved and visited in the last 30 days),
- * topped up with the newest. Products already in the price-gap card are left out so
- * nothing shows twice. A group with no products is left out.
- */
-async function TopPicks() {
-  const [catalogue, wishlist] = await Promise.all([getCatalogue(), getMyWishlist()]);
-  if (!catalogue.length) return null;
-  const found = await getTrending(catalogue);
-  const trending = found.length >= 3 ? found : [];
-  const trendingSet = new Set(trending);
-  const inGapCard = new Set(gapProducts(catalogue));
-  const saved = new Set(wishlist?.productIds ?? []);
-  const label = (p: Product) => (trendingSet.has(p) ? "Trending" : addedWithin(p, NEW_DAYS) ? "New" : undefined);
-
-  // Trending order first, then the catalogue's own order (newest first).
-  const ranked = [...new Set([...trending, ...catalogue])].filter((p) => !inGapCard.has(p));
-  const picks = CATEGORY_GROUPS.flatMap((g) => {
-    const product = ranked.find((p) => (g.categories as readonly string[]).includes(p.category));
-    return product ? [{ group: g.name, product }] : [];
-  });
-
-  return (
-    <>
-      <h2 className="sec-title">Top picks today</h2>
-      <p className="-mt-2 mb-3 text-sm text-mute">One find from each group: what shoppers are saving and visiting most, plus what’s new.</p>
-      {/* Phones: two side by side. Wider screens: one row of 4. */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {picks.map(({ group, product }, i) => (
-          <section key={group} aria-labelledby={`pick-${group}`} className="flex flex-col">
-            <div className="mb-1.5 flex items-baseline justify-between gap-2 px-0.5">
-              <h3 id={`pick-${group}`} className="font-display text-[22px] font-semibold leading-tight">
-                {group}
-              </h3>
-              <Link href={`/discover?group=${group}`} className="text-[13px] font-semibold text-acc underline">
-                See all<span className="sr-only"> {group}</span>
-              </Link>
-            </div>
-            <ProductCard index={i} product={product} badge={label(product)} saved={wishlist === undefined ? false : saved.has(product.id)} />
-          </section>
-        ))}
-      </div>
-      <p className="mt-3 text-[13px] text-mute">Trending: most saved and visited in the last 30 days. New: added this week.</p>
-    </>
-  );
-}
-
 /** How many products the price-gap card turns through. */
 const GAPS = 4;
 
-/** The products in the price-gap card: the biggest real savings. Top picks leaves these out. */
+/** The products in the price-gap card: the biggest real savings (identical products only). */
 function gapProducts(catalogue: Product[]): Product[] {
   return catalogue
     .filter((p) => badgeSaving(p) != null)
@@ -172,7 +108,7 @@ function gapProducts(catalogue: Product[]): Product[] {
 
 /**
  * "Biggest price gaps right now": the Discover products with the biggest real saving
- * (identical products only, same rule as Top picks), each with its shops cheapest first.
+ * (identical products only), each with its shops cheapest first.
  */
 async function PriceGaps() {
   await connection();

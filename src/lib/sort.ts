@@ -18,7 +18,7 @@ const cheapest = (p: Product) => Math.min(...p.offers.map((o) => o.priceZar));
 /**
  * How much a shopper saves by buying at the cheapest shop instead of the dearest.
  * Only counted when every shop sells the identical product (the same rule as the home
- * page's "Top picks today"), so a gap between similar items never counts as a saving.
+ * page's "Biggest price gaps" card), so a gap between similar items never counts as a saving.
  */
 export function saving(p: Product): number {
   if (p.similarItems || p.offers.length < 2) return 0;
@@ -42,9 +42,4 @@ export function sortProducts(products: Product[], sort: Sort): Product[] {
   if (sort === "newest")
     return byPrice.sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
   return byPrice;
-}
-
-/** Whether a product was added to Cometcart in the last `days` days. */
-export function addedWithin(p: Product, days: number): boolean {
-  return !!p.createdAt && Date.now() - new Date(p.createdAt).getTime() < days * 864e5;
 }
