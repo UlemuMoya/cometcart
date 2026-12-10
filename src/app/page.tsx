@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const STEPS = ["Search in your own words", "Compare shops, cheapest first", "Save it or share on WhatsApp"];
 
 /** The line under the heading. The shop strip below names and counts the shops, so this doesn't. */
-const INTRO = "Search once and see the lowest price on anything, cheapest shop first.";
+const INTRO = "Search for any product, compare its price at shops across South Africa, and buy it from the shop that charges the least.";
 
 export default function Home(props: PageProps<"/">) {
   return (
