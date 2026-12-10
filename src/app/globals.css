@@ -105,6 +105,37 @@ body {
       transform: perspective(700px) rotateY(-90deg);
     }
   }
+  /* Home: the price-gap card's next product sliding in. */
+  .gap-in {
+    animation: gap-in 0.45s ease both;
+  }
+  @keyframes gap-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  /* Home: the shop names drifting past (the list is drawn twice so it loops seamlessly). */
+  .shop-strip {
+    animation: shop-strip 45s linear infinite;
+  }
+  .shop-strip-wrap:hover .shop-strip {
+    animation-play-state: paused;
+  }
+  @keyframes shop-strip {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Home: the "prices re-checked" dot gently pulsing. */
+  .live-dot {
+    animation: live-dot 2s ease-in-out infinite;
+  }
+  @keyframes live-dot {
+    50% {
+      opacity: 0.35;
+    }
+  }
   .lift {
     transition: transform 0.15s;
   }
