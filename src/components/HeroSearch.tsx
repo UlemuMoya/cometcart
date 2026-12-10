@@ -29,7 +29,7 @@ export function HeroSearch() {
         aria-label="Search for a product"
         list="hero-search-suggestions"
         autoComplete="off"
-        className="h-14 min-w-0 flex-1 rounded-[6px] border-2 border-[#3b4196] bg-[#1a1f5c] px-4 text-[17px] placeholder:text-mute sm:rounded-r-none sm:border-r-0"
+        className="h-14 min-w-0 shrink-0 sm:flex-1 sm:shrink rounded-[6px] border-2 border-[#3b4196] bg-[#1a1f5c] px-4 text-[17px] placeholder:text-mute sm:rounded-r-none sm:border-r-0"
       />
       <datalist id="hero-search-suggestions">
         {SUGGESTIONS.map((s) => (
