@@ -27,21 +27,8 @@ export const metadata: Metadata = {
 
 const STEPS = ["Search in your own words", "Compare shops, cheapest first", "Save it or share on WhatsApp"];
 
-/** Quick searches under the search box. "under R500" works as a budget search in Discover. */
-const CHIPS = [
-  { label: "TVs", q: "TVs" },
-  { label: "Sneakers", q: "sneakers" },
-  { label: "Skincare", q: "Skincare" },
-  { label: "Headphones", q: "Headphones" },
-  { label: "Appliances", q: "Appliances" },
-  { label: "Gifts under R500", q: "under R500", highlight: true },
-];
-
-/** The line under the heading. Names three shops people search for, then counts the rest. */
-function shopSentence(more?: number) {
-  const rest = more && more > 0 ? `${more} more shops` : "more";
-  return `Find the lowest price on anything, from Takealot and Makro to Woolworths and ${rest}.`;
-}
+/** The line under the heading. The shop strip below names and counts the shops, so this doesn't. */
+const INTRO = "Search once and see the lowest price on anything, cheapest shop first.";
 
 export default function Home(props: PageProps<"/">) {
   return (
@@ -60,24 +47,8 @@ export default function Home(props: PageProps<"/">) {
             <br />
             in South Africa
           </h1>
-          <Suspense fallback={<p className="max-w-[52ch] text-[17px] text-soft">{shopSentence()}</p>}>
-            <ShopSentence />
-          </Suspense>
+          <p className="max-w-[52ch] text-[17px] text-soft">{INTRO}</p>
           <HeroSearch />
-          <nav aria-label="Popular searches" className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[14px] text-mute">Popular:</span>
-            {CHIPS.map((c) => (
-              <Link
-                key={c.label}
-                href={`/discover?q=${encodeURIComponent(c.q)}`}
-                className={`rounded-full border px-3.5 py-2 text-[14px] hover:border-acc ${
-                  c.highlight ? "border-[#db2777] text-[#fbcfe8]" : "border-[#3b4196] text-ink"
-                }`}
-              >
-                {c.label}
-              </Link>
-            ))}
-          </nav>
         </div>
         <div className="min-w-0 flex-[1_1_300px]">
           <Suspense fallback={<div className="h-[380px] animate-pulse rounded-[8px] bg-card motion-reduce:animate-none" />}>
@@ -138,41 +109,35 @@ async function AccountDeleted({ searchParams }: Pick<PageProps<"/">, "searchPara
 }
 
 const NEW_DAYS = 7;
-/** Only the best one per group is shown; a few are worked out so the order is right. */
-const PICKS = 4;
 
 /**
  * One top pick from each group (Fashion, Home, Beauty, Tech), each with a See all link.
- * The pick is:
- * biggest saving first (identical products only, so the saving is real), then what's trending,
- * topped up with the newest. Cards are labelled "Trending" (most saved and visited in the last
- * 30 days) or "New" (added this week). A group with no products is left out.
+ * Savings live in the "Biggest price gaps" card at the top, so Top picks is about what
+ * shoppers love instead: what's trending (most saved and visited in the last 30 days),
+ * topped up with the newest. Products already in the price-gap card are left out so
+ * nothing shows twice. A group with no products is left out.
  */
 async function TopPicks() {
   const [catalogue, wishlist] = await Promise.all([getCatalogue(), getMyWishlist()]);
   if (!catalogue.length) return null;
   const found = await getTrending(catalogue);
-  const trending = new Set(found.length >= 3 ? found : []);
+  const trending = found.length >= 3 ? found : [];
+  const trendingSet = new Set(trending);
+  const inGapCard = new Set(gapProducts(catalogue));
   const saved = new Set(wishlist?.productIds ?? []);
-  const label = (p: Product) => (trending.has(p) ? "Trending" : addedWithin(p, NEW_DAYS) ? "New" : undefined);
+  const label = (p: Product) => (trendingSet.has(p) ? "Trending" : addedWithin(p, NEW_DAYS) ? "New" : undefined);
 
-  const pick = (list: Product[]) => {
-    const best = list
-      .filter((p) => badgeSaving(p) != null || trending.has(p))
-      .sort((a, b) => saving(b) - saving(a));
-    // catalogue is newest first, so the top-up is the newest products.
-    return [...new Set([...best, ...list])].slice(0, PICKS);
-  };
-  // One pick per group: the best Fashion, Home, Beauty and Tech product.
-  const picks = CATEGORY_GROUPS.map((g) => ({
-    group: g.name,
-    product: pick(catalogue.filter((p) => (g.categories as readonly string[]).includes(p.category)))[0],
-  })).filter((g) => g.product);
+  // Trending order first, then the catalogue's own order (newest first).
+  const ranked = [...new Set([...trending, ...catalogue])].filter((p) => !inGapCard.has(p));
+  const picks = CATEGORY_GROUPS.flatMap((g) => {
+    const product = ranked.find((p) => (g.categories as readonly string[]).includes(p.category));
+    return product ? [{ group: g.name, product }] : [];
+  });
 
   return (
     <>
       <h2 className="sec-title">Top picks today</h2>
-      <p className="-mt-2 mb-3 text-sm text-mute">The best find in each group: biggest savings first, plus what shoppers love.</p>
+      <p className="-mt-2 mb-3 text-sm text-mute">One find from each group: what shoppers are saving and visiting most, plus what’s new.</p>
       {/* Phones: two side by side. Wider screens: one row of 4. */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {picks.map(({ group, product }, i) => (
@@ -194,15 +159,16 @@ async function TopPicks() {
   );
 }
 
-/** The sentence under the heading, with today's shop count. */
-async function ShopSentence() {
-  await connection(); // always today's count
-  const shops = shopsInCatalogue(await getCatalogue());
-  return <p className="max-w-[52ch] text-[17px] text-soft">{shopSentence(shops.length - 3)}</p>;
-}
-
 /** How many products the price-gap card turns through. */
 const GAPS = 4;
+
+/** The products in the price-gap card: the biggest real savings. Top picks leaves these out. */
+function gapProducts(catalogue: Product[]): Product[] {
+  return catalogue
+    .filter((p) => badgeSaving(p) != null)
+    .sort((a, b) => saving(b) - saving(a))
+    .slice(0, GAPS);
+}
 
 /**
  * "Biggest price gaps right now": the Discover products with the biggest real saving
@@ -210,11 +176,7 @@ const GAPS = 4;
  */
 async function PriceGaps() {
   await connection();
-  const gaps: PriceGap[] = (await getCatalogue())
-    .filter((p) => badgeSaving(p) != null)
-    .sort((a, b) => saving(b) - saving(a))
-    .slice(0, GAPS)
-    .map((p) => ({
+  const gaps: PriceGap[] = gapProducts(await getCatalogue()).map((p) => ({
       id: p.id,
       name: withoutBrackets(p.name),
       href: p.href ?? `/product/${p.id}`,

@@ -40,7 +40,10 @@ export function isStale(checkedAt: string | undefined): boolean {
 /** "Takealot (choose your shade)" → name "Takealot", note "choose your shade", so the note can sit on its own line. */
 export function shopLabel(shop: string): { name: string; note?: string } {
   const m = shop.match(/^(.*?)\s*\((.+)\)\s*$/);
-  return m ? { name: m[1], note: m[2] } : { name: shop };
+  if (!m) return { name: shop };
+  // Shop notes are typed by hand ("members pay R5,999"); write their prices like ours: R5 999.
+  const note = m[2].replace(/R\s?(\d{1,3}(?:[, ]\d{3})+)/g, (_, n: string) => "R" + n.replace(/[, ]/g, "\u00a0"));
+  return { name: m[1], note };
 }
 
 /** Text without its bracketed parts: "JBL Flip 7 Speaker (Black)" → "JBL Flip 7 Speaker", for tidy cards.

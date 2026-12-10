@@ -41,13 +41,8 @@ export function PriceGapCard({ gaps }: { gaps: PriceGap[] }) {
       onBlur={() => setPaused(false)}
     >
       <div className="flex flex-col gap-3 rounded-[8px] border border-line bg-[#131d5a] p-5">
-        <div className="flex items-center justify-between gap-3">
+        <div>
           <h2 className="text-[12px] font-bold uppercase tracking-[.08em] text-warm">Biggest price gaps right now</h2>
-          {gaps.length > 1 && (
-            <span className="text-[12px] text-mute">
-              {i + 1} of {gaps.length}
-            </span>
-          )}
         </div>
         <p key={gap.id} className="gap-in font-display text-[26px] font-semibold leading-[1.1]">
           {gap.name}
@@ -69,9 +64,9 @@ export function PriceGapCard({ gaps }: { gaps: PriceGap[] }) {
           ))}
         </ol>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="rounded-full bg-warm px-3 py-1.5 text-[14px] font-bold text-[#062a24]">You save {gap.save}</span>
+          <span className="rounded-full bg-warm px-3 py-1.5 text-[14px] font-bold text-[#062a24]">Save up to {gap.save}</span>
           <Link href={gap.href} className="text-[14px] font-semibold text-acc underline">
-            Compare all shops<span className="sr-only"> for {gap.name}</span>
+            View product<span className="sr-only">: {gap.name}</span>
           </Link>
         </div>
       </div>
