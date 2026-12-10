@@ -127,15 +127,6 @@ body {
       transform: translateX(-50%);
     }
   }
-  /* Home: the "prices re-checked" dot gently pulsing. */
-  .live-dot {
-    animation: live-dot 2s ease-in-out infinite;
-  }
-  @keyframes live-dot {
-    50% {
-      opacity: 0.35;
-    }
-  }
   .lift {
     transition: transform 0.15s;
   }
