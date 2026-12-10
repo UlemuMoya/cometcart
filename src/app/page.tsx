@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const STEPS = ["Search in your own words", "Compare shops, cheapest first", "Save it or share on WhatsApp"];
 
 /** The line under the heading: a shopper's journey, in words that don't repeat the heading. */
-const STORY = "Got your eye on something? See what every shop is asking for it, then save it for later or send it to a friend.";
+const STORY = "Got your eye on something, but don’t feel like opening ten tabs to find the best price? Search it once and see what every shop is charging, side by side.";
 
 export default function Home(props: PageProps<"/">) {
   return (
