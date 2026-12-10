@@ -24,9 +24,6 @@ export const metadata: Metadata = {
 
 const STEPS = ["Search in your own words", "Compare shops, cheapest first", "Save it or share on WhatsApp"];
 
-/** The line under the heading. The shop strip below names and counts the shops, so this doesn't. */
-const INTRO = "Search for any product and compare its price at shops across South Africa.";
-
 export default function Home(props: PageProps<"/">) {
   return (
     <>
@@ -34,13 +31,12 @@ export default function Home(props: PageProps<"/">) {
         <AccountDeleted searchParams={props.searchParams} />
       </Suspense>
       <section className="mast mb-4 mt-[22px] flex flex-wrap gap-8 rounded-[8px] px-5 py-7 sm:px-8 sm:py-9">
-        <div className="flex min-w-0 flex-[999_1_380px] flex-col gap-4">
+        <div className="flex min-w-0 flex-[999_1_380px] flex-col justify-center gap-5">
           <h1 className="font-display text-[clamp(44px,7vw,66px)] font-medium leading-[1.02]">
             <span className="text-[#f9a8d4]">Compare Prices</span>
             <br />
             in South Africa
           </h1>
-          <p className="max-w-[52ch] text-[17px] text-soft">{INTRO}</p>
           <HeroSearch />
         </div>
         <div className="min-w-0 flex-[1_1_300px]">
