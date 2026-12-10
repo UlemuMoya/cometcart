@@ -12,7 +12,7 @@ import { badgeSaving, saving } from "@/lib/sort";
 import type { Product } from "@/lib/types";
 
 const HOME_DESCRIPTION =
-  "Compare prices at Takealot, Makro, Woolworths and more South African shops. Prices re-checked every day, cheapest first. Free.";
+  "Compare prices at Takealot, Makro, Woolworths and more South African shops. Search once and see what every shop is charging, side by side. Free.";
 
 export const metadata: Metadata = {
   // The words people search for: "compare prices in South Africa".
