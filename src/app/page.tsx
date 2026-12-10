@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Compare Prices in South Africa | Cometcart", description: HOME_DESCRIPTION },
 };
 
-const STEPS = ["Search in your own words", "Compare shops, cheapest first", "Save it or share on WhatsApp"];
+const STEPS = ["Search in your own words", "Compare every shop’s price", "Save it or share on WhatsApp"];
 
 /** The line under the heading: a shopper's journey, in words that don't repeat the heading. */
 const STORY = "Got your eye on something, but don’t feel like opening ten tabs to find the best price? Search it once and see what every shop is charging, side by side.";
